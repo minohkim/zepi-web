@@ -3494,10 +3494,10 @@
   "将 Google 地图·Naver 地图中<b>保存的地点</b>（想去的地方、美食清单等）导入为风吟地点备注，或把我的地点导出到 Google 我的地图。走过的路线请在<a href=\"#routes\">导入路线</a>中操作。",
   "Googleマップ・NAVERマップに<b>保存した場所</b>（行きたい所、グルメリストなど）をバラムソリの場所メモに取り込んだり、自分の場所をGoogleマイマップに書き出します。歩いた道（ルート）は<a href=\"#routes\">ルートを取り込む</a>で行います。"
  ],
- "폰의 바람소리 앱 → <b>설정 → 기록 백업</b>으로 .db 파일 만들기": [
-  "In the BaramSori phone app, make a .db file with <b>Settings → Backup</b>",
-  "在手机风吟应用中通过<b>设置 → 记录备份</b>生成 .db 文件",
-  "スマホのバラムソリ アプリの<b>設定 → 記録のバックアップ</b>で .db ファイルを作成"
+ "폰의 바람소리 앱 → <b>설정 → 백업 → 백업 파일 만들기</b>로 .db 파일 만들기": [
+  "In the BaramSori phone app, make a .db file with <b>Settings → Backup → Make a backup file</b>",
+  "在手机风吟应用中通过<b>设置 → 备份 → 生成备份文件</b>生成 .db 文件",
+  "スマホのバラムソリ アプリの<b>設定 → バックアップ → バックアップを作る</b>で .db ファイルを作成"
  ],
  "파일을 이 컴퓨터로 옮기기 (메일·카톡·드라이브 등)": [
   "Move the file to this computer (email, KakaoTalk, Drive, etc.)",
@@ -9059,10 +9059,10 @@
   "接收地址：{email}",
   "送信先: {email}"
  ],
- "10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요. 한 시간마다 다시 보내요.": [
-  "If there's no email after 10 minutes, check your spam or Promotions tab. Still nothing? Message the person who told you about BaramSori. We retry every hour.",
-  "如果 10 分钟后还没收到邮件，请查看垃圾邮件或推广标签页。还是没有的话，请告诉介绍你风吟的人。我们每小时会重新发送。",
-  "10分たってもメールが届かなければ、迷惑メールやプロモーションタブを見てください。それでもなければ、バラムソリを教えてくれた人に連絡してください。1時間ごとに送り直します。"
+ "10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요.": [
+  "If there's no email after 10 minutes, check your spam or Promotions tab. Still nothing? Message the person who told you about BaramSori.",
+  "如果 10 分钟后还没收到邮件，请查看垃圾邮件或推广标签页。还是没有的话，请告诉介绍你风吟的人。",
+  "10分たってもメールが届かなければ、迷惑メールやプロモーションタブを見てください。それでもなければ、バラムソリを教えてくれた人に連絡してください。"
  ],
  "기다리는 동안 <a href=\"./\">바람소리 웹</a>에서 이번 주 날씨·물때를 먼저 볼 수 있어요.": [
   "While you wait, check this week's weather and tides on <a href=\"./\">BaramSori Web</a>.",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0E8465">
-<script src="i18n.js?v=20261126c"></script>
+<script src="i18n.js?v=20261129a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>바람소리 베타 신청</title>
 <meta name="description" content="바람 따라 걷고, 소리처럼 남기고, 바람소리 베타 테스터를 모아요. 아이폰·갤럭시 모두 신청할 수 있어요.">
@@ -239,7 +239,7 @@ footer a { color: inherit; }
     }
     h += '<p class="hint">' + t("받는 주소: {email}", { email: email.replace(/[<>&"]/g, "") }) + '</p>' +
       (platform === "android" && VIA_FIREBASE
-        ? '<p class="hint">' + t("10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요. 한 시간마다 다시 보내요.") + "</p>"
+        ? '<p class="hint">' + t("10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요.") + "</p>"
         : "") +
       '<p class="hint">' + t("기다리는 동안 <a href=\"./\">바람소리 웹</a>에서 이번 주 날씨·물때를 먼저 볼 수 있어요.") + "</p>";
     h += '<a class="btn" href="tester.html">' + t("설치하고 나서 할 일 보기") + "</a>";
