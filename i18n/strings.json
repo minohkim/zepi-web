@@ -1204,10 +1204,15 @@
   "提交中…",
   "送信中…"
  ],
- "신청이 안 됐어요. 잠시 뒤 다시 해 주세요. (": [
-  "Sign-up didn't go through. Please try again shortly. (",
-  "申请没有成功，请稍后再试。（",
-  "申し込めませんでした。少ししてからもう一度お試しください。（"
+ "신청이 안 됐어요. 잠시 뒤 다시 해 주세요. 계속 안 되면 바람소리를 알려 준 분께 말씀해 주세요. (오류 번호 {code})": [
+  "Sign-up didn't go through. Please try again shortly. If it keeps failing, tell the person who told you about BaramSori. (Error {code})",
+  "申请没有成功，请稍后再试。如果一直不行，请告诉介绍你风吟的人。（错误代码 {code}）",
+  "申し込めませんでした。少ししてからもう一度お試しください。うまくいかないときは、バラムソリを教えてくれた人に伝えてください。（エラー番号 {code}）"
+ ],
+ "신청을 보내지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.": [
+  "Couldn't send your sign-up. Check your internet connection and try again.",
+  "申请没有发送成功。请检查网络连接后再试。",
+  "申し込みを送信できませんでした。インターネット接続を確認して、もう一度お試しください。"
  ],
  "<p>아이폰은 애플의 <b>TestFlight</b> 앱으로 설치해요.</p><ol>": [
   "<p>On iPhone, you install with Apple's <b>TestFlight</b> app.</p><ol>",
