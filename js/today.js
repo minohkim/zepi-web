@@ -268,6 +268,7 @@
       add(tg.has(ss) || (tg.has("late") && (k.m === 11 || k.m === 12)), 12, seasonWord);
       add(o.clear && !o.rain && !o.snow && tg.has("clear"), 6, t("맑은 날"));
       add(tg.has("memory"), 3, t("문득 떠오르는 노래"));
+      add(tg.has("mz"), 4, t("요즘 노래"));
       // 술 노래는 술 생각나는 밤에만 (커피·추억 노래는 그대로), MBTI 취향 조금
       if (ALCOHOL.some((x) => tg.has(x)) && !tg.has("coffee") && !tg.has("memory")) sc *= 0.35;
       const mh = [...tg].filter((x) => mt.has(x)).length;
@@ -279,7 +280,10 @@
       out.push({ song: s, why, sc: sc + r() * 14 });
     }
     out.sort((a, b) => b.sc - a.sc);
-    return out.slice(0, 3);
+    // 세 곡 중 한 곡은 요즘 노래(MZ) (11-30)
+    const mz = out.find((x) => (x.song.tags || []).includes("mz"));
+    const rest = out.filter((x) => !(x.song.tags || []).includes("mz")).slice(0, mz ? 2 : 3);
+    return mz ? [...rest, mz] : rest;
   }
 
   // ---------- 지금 딱 좋은 코스 (앱 lib/courses.dart pickCourses 와 같은 셈) ----------
