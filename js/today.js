@@ -668,6 +668,80 @@
       else { courseIdx = (courseIdx + 1) % Math.max(1, courseList.length); $("courseBox").innerHTML = courseHtml(); }
     });
   }
+  // ---------- 이번 주 자료 (data/daily.json) ----------
+  let dailyJ = null, dailyBusy = null;
+  function loadDaily() {
+    if (dailyJ) return Promise.resolve(dailyJ);
+    return (dailyBusy = dailyBusy || fetch("data/daily.json?d=" + new Date().toISOString().slice(0, 10)).then((r) => r.json()).then((j) => (dailyJ = j)).catch(() => null));
+  }
+  function sidoShort(s) {
+    s = s || "";
+    const two = { "경상남": "경남", "경상북": "경북", "전라남": "전남", "전라북": "전북", "전북특": "전북", "충청남": "충남", "충청북": "충북" };
+    for (const kx in two) if (s.startsWith(kx)) return two[kx];
+    return s.slice(0, 2);
+  }
+  function mixDaily(j, sido, k, season, rainy) {
+    const r = rnd(k.y * 1000 + k.m * 40 + k.d);
+    const sh = (arr) => { arr = arr.slice(); for (let i = arr.length - 1; i > 0; i--) { const x = Math.floor(r() * (i + 1)); [arr[i], arr[x]] = [arr[x], arr[i]]; } return arr; };
+    const today = k.y + "-" + String(k.m).padStart(2, "0") + "-" + String(k.d).padStart(2, "0");
+    const ok = j && j.acts && j.from <= today;
+    let mine = ok ? sh(j.acts.filter((a) => !a.sido || a.sido === sidoShort(sido))).map((a) => ({ emoji: a.emoji, title: a.title, why: a.why, go: "search", arg: a.q || a.title, indoor: !!a.indoor, daily: true })) : [];
+    if (rainy) mine.sort((a, b) => (b.indoor ? 1 : 0) - (a.indoor ? 1 : 0));
+    const soon = season.filter((a) => actLeft(a, k) <= 7), rest = sh(season.filter((a) => actLeft(a, k) > 7));
+    const out = [], seen = new Set();
+    const put = (a) => { if (out.length < 9 && !seen.has(a.title)) { seen.add(a.title); out.push(a); } };
+    if (rainy) season.slice(0, 2).forEach(put);
+    mine.slice(0, 4).forEach(put);
+    [...soon, ...rest].forEach(put);
+    return out;
+  }
+
+  // ---------- 365개의 오늘 ----------
+  let t365 = null, t365Busy = null;
+  const T365_KIND = { "시": "오늘의 시", "단상": "오늘의 단상", "에세이": "오늘의 문장", "명시": "오늘의 명시", "시소개": "오늘 읽을 시" };
+  function load365() {
+    if (t365) return Promise.resolve(t365);
+    return (t365Busy = t365Busy || fetch("data/today365.json?v=20261130").then((r) => r.json()).then((j) => (t365 = j.days || {})).catch(() => ({})));
+  }
+  async function fill365(k) {
+    const box = $("t365");
+    if (!box) return;
+    const days = await load365();
+    const md = String(k.m).padStart(2, "0") + "-" + String(k.d).padStart(2, "0");
+    const p = days[md];
+    if (!p || !$("t365")) return;
+    const by = p.by ? '<div class="t365by">— ' + esc(p.by) + ", 「" + esc(p.title) + "」</div>" : "";
+    $("t365").innerHTML = '<button type="button" class="card2 t365" data-md="' + md + '"><div class="t365head"><b>✍️ ' + esc(t(T365_KIND[p.kind] || "오늘")) + "</b><span>" + esc(t("손글씨로 보기")) + " ›</span></div>" +
+      '<div class="t365text">' + esc(p.text).replace(/\n/g, "<br>") + "</div>" + by + "</button>";
+    $("t365").querySelector("button").onclick = () => show365(md, p);
+  }
+  function show365(md, p) {
+    const src = "img/today/" + md + ".webp";
+    const wrap = document.createElement("div");
+    wrap.className = "t365modal";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-label", t(T365_KIND[p.kind] || "오늘"));
+    wrap.innerHTML = '<div class="t365sheet"><img src="' + src + '" alt="' + esc(p.text) + '"><div class="t365note">' + (p.note ? esc(p.note) : "") + '</div><div class="t365btns"><button type="button" class="btn" data-x>' + esc(t("닫기")) + '</button><button type="button" class="btn primary" data-share>' + esc(t("공유")) + "</button></div></div>";
+    const close = () => wrap.remove();
+    wrap.addEventListener("click", (e) => { if (e.target === wrap || e.target.closest("[data-x]")) close(); });
+    wrap.querySelector("[data-share]").onclick = async () => {
+      const text = p.text + (p.by ? "\n— " + p.by + ", 「" + p.title + "」" : "") + "\n\n" + t("바람소리 · 오늘");
+      const url = location.origin + "/" + src;
+      try {
+        if (navigator.share) await navigator.share({ text, url });
+        else { await navigator.clipboard.writeText(text + " " + url); alertBox(t("복사했어요")); }
+      } catch (_) { /* 취소 */ }
+    };
+    document.addEventListener("keydown", function esc1(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc1); } });
+    document.body.appendChild(wrap);
+    wrap.querySelector("[data-x]").focus();
+  }
+  function alertBox(msg) {
+    const b = document.createElement("div");
+    b.className = "t365toast"; b.textContent = msg; b.setAttribute("role", "status");
+    document.body.appendChild(b); setTimeout(() => b.remove(), 1800);
+  }
+
   async function render(force) {
     const root = $("todayRoot");
     if (!root) return;
@@ -715,9 +789,13 @@
       if (key !== shownFor) courseIdx = 0;
       const foods = DATA.foods.filter((f) => f.months.includes(k.m));
       // 비·눈 오면 실내에서 할 수 있는 것부터
-      const acts = actsNow(k).sort((a, b) => (rain || snow ? (b.indoor ? 1 : 0) - (a.indoor ? 1 : 0) : 0)).slice(0, 9);
+      const week = await loadDaily();
+      // 지금 바로: 이번 주 새로 쓴 즐길 거리(내 시도 + 전국) 4개 + 앱 계절 즐길 거리, 날마다 다르게 (11-30)
+      const acts = mixDaily(week, reg && reg.sido, k, actsNow(k).sort((a, b) => (rain || snow ? (b.indoor ? 1 : 0) - (a.indoor ? 1 : 0) : 0)), rain || snow);
 
       let h = locBar(l, reg);
+      // 365개의 오늘: 날짜마다 시·단상·에세이 한 편 (data/today365.json, 손글씨 img/today/MM-DD.webp)
+      h += '<div id="t365"></div>';
       // 실험실: 오늘의 사진 + 한 줄 (js/today-line.js, ?line=1 로 켠 브라우저만)
       if (window.ZLINE && ZLINE.enabled()) h += '<div id="lineBox"></div>';
       // 계절 머리
@@ -821,7 +899,7 @@
       h += '<article class="card2"><h2>' + esc(t("지금 즐길 거리")) + "<small>" + esc(t("끝나 가는 것부터")) + "</small></h2>";
       if (acts.length) {
         h += '<dl class="kv" style="grid-template-columns:auto 1fr">' + acts.map((a) => {
-          const left = actLeft(a, k);
+          const left = a.daily ? 999 : actLeft(a, k);
           let href = "";
           if (a.go === "tide") href = "#sea";
           else if (a.go === "sky") href = "#skyCard";
@@ -832,6 +910,14 @@
         }).join("") + "</dl>";
       } else h += '<div class="muted">' + esc(t("지금은 딱 맞는 게 없어요.")) + "</div>";
       h += "</article>";
+
+      // 요즘 여행: 이번 주 여행 기사에서 뽑은 흐름 (data/daily.json, 매일 새벽 새로 써요)
+      if (week && week.trends && week.trends.length) {
+        const tr = week.trends, kk = Math.floor(k.h / 6);
+        const pick = [tr[(kk * 2) % tr.length], tr[(kk * 2 + 1) % tr.length]].filter((x, i, a) => a.indexOf(x) === i);
+        h += '<article class="card2"><h2>' + esc(t("요즘 여행")) + "<small>" + esc(t("이번 주 여행 기사에서")) + "</small></h2>" +
+          pick.map((x) => '<div class="trendrow"><span aria-hidden="true">' + esc(x.emoji) + '</span><div><a href="' + esc(x.link) + '" ' + ext + "><b>" + esc(tOpt(x.title)) + "</b></a><div>" + esc(tOpt(x.line)) + '</div><div class="muted">' + esc(x.source) + "</div></div></div>").join("") + "</article>";
+      }
 
       // 제철 음식
       h += '<article class="card2"><h2>' + esc(t("이달의 제철")) + "<small>" + esc(t("{m}월", { m: k.m })) + "</small></h2>";
@@ -852,6 +938,7 @@
       }
       bindLoc(root);
       bindExtra(root);
+      fill365(k);
       root.querySelectorAll('[data-act="sky"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("skyCard").scrollIntoView({ behavior: "smooth", block: "center" }); }));
       root.querySelectorAll('[data-act="tide"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); ZAPP.showTab("sea"); }));
       // 날씨를 못 받았으면 기억하지 않아요 — 다른 탭 갔다 오거나 1분 뒤(자동)에 다시 받아요
