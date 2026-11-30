@@ -1,0 +1,260 @@
+{
+ "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
+ "updated": "2026-11-30",
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "trends": [
+  {
+   "emoji": "🏘️",
+   "title": "소도시에 머물기",
+   "line": "지방 숙소 검색이 27% 늘었대요. 거제·평창·춘천이 뜨는 중",
+   "link": "https://biz.heraldcorp.com/article/10941011",
+   "source": "에어비앤비 · 헤럴드경제 11/18"
+  },
+  {
+   "emoji": "🎄",
+   "title": "나가서 보내는 연말",
+   "line": "지방 크리스마스 마켓 검색이 1년 새 2.6배가 됐대요",
+   "link": "https://ditoday.com/%EC%A7%91-%EB%82%98%EA%B0%84-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EC%86%8C%EB%B9%84%EC%9E%90%EB%93%A4%EC%9D%B4-%EC%B0%BE%EB%8A%94-%EC%9D%B4%EA%B3%B3/",
+   "source": "리스닝마인드 · 디아이투데이"
+  },
+  {
+   "emoji": "♨️",
+   "title": "웰니스·국내 료칸",
+   "line": "웰니스·료칸 검색이 크게 늘었고, 온천 검색은 12월이 최고래요",
+   "link": "https://ditoday.com/%EC%A7%91-%EB%82%98%EA%B0%84-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EC%86%8C%EB%B9%84%EC%9E%90%EB%93%A4%EC%9D%B4-%EC%B0%BE%EB%8A%94-%EC%9D%B4%EA%B3%B3/",
+   "source": "리스닝마인드 · 디아이투데이"
+  },
+  {
+   "emoji": "⛷️",
+   "title": "스키 시즌 개막",
+   "line": "휘닉스는 11/26 개장 예정, 오크밸리는 12/11 예정이래요",
+   "link": "https://www.yugacrew.com/crewletter/ski-opening-2026",
+   "source": "유가크루 · 11/15 기준"
+  },
+  {
+   "emoji": "🎁",
+   "title": "성탄 3일 연휴",
+   "line": "올해 성탄절이 금요일이라 12/25~27 사흘 쉬어요. 숙소는 지금",
+   "link": "https://foxcg.com/december-travel-korea/",
+   "source": "foxcg · 12월 여행 정리"
+  },
+  {
+   "emoji": "💰",
+   "title": "제대로 쓰는 여행",
+   "line": "싸게보다 '나한테 값어치 있게' 쓰는 게 2027 키워드래요",
+   "link": "https://www.gqkorea.co.kr/?p=408722",
+   "source": "스카이스캐너 · GQ 11/4"
+  }
+ ],
+ "acts": [
+  {
+   "emoji": "♨️",
+   "title": "온천·찜질방에서 몸 녹이기",
+   "why": "온천 검색이 제일 많은 달이에요",
+   "sido": "",
+   "q": "온천",
+   "indoor": true
+  },
+  {
+   "emoji": "🦪",
+   "title": "굴·과메기 제철 한 상",
+   "why": "찬 바닷바람에 살 오른 때예요",
+   "sido": "",
+   "q": "굴 과메기 맛집",
+   "indoor": true
+  },
+  {
+   "emoji": "🎄",
+   "title": "크리스마스 마켓 구경",
+   "why": "연말은 나가서 보내는 게 요즘이래요",
+   "sido": "",
+   "q": "크리스마스 마켓",
+   "indoor": false
+  },
+  {
+   "emoji": "🍠",
+   "title": "군고구마·호떡 한 봉지",
+   "why": "손 시린 날엔 길거리 간식이죠",
+   "sido": "",
+   "q": "군고구마·호떡 한 봉지",
+   "indoor": false
+  },
+  {
+   "emoji": "🌌",
+   "title": "오리온자리 찾기",
+   "why": "맑고 찬 밤, 겨울 별자리가 또렷해요",
+   "sido": "",
+   "q": "별 보기 좋은 곳",
+   "indoor": false
+  },
+  {
+   "emoji": "📚",
+   "title": "동네 서점에서 연말 책 한 권",
+   "why": "따뜻한 실내에서 한 해 돌아보기",
+   "sido": "",
+   "q": "독립서점 북카페",
+   "indoor": true
+  },
+  {
+   "emoji": "🎨",
+   "title": "연말 전시 나들이",
+   "why": "추운 날엔 미술관이 딱이에요",
+   "sido": "",
+   "q": "12월 전시",
+   "indoor": true
+  },
+  {
+   "emoji": "⛸️",
+   "title": "야외 스케이트장",
+   "why": "겨울에만 열리는 얼음판이에요",
+   "sido": "",
+   "q": "야외 스케이트장",
+   "indoor": false
+  },
+  {
+   "emoji": "⛷️",
+   "title": "평창·정선 스키 개막",
+   "why": "휘닉스·하이원이 시즌을 열어요",
+   "sido": "강원",
+   "q": "평창 스키장",
+   "indoor": false
+  },
+  {
+   "emoji": "🦀",
+   "title": "속초 대게·홍게",
+   "why": "겨울 동해의 맛, 시장에서 쪄 먹기",
+   "sido": "강원",
+   "q": "속초 대게",
+   "indoor": false
+  },
+  {
+   "emoji": "☕",
+   "title": "강릉 겨울바다 커피",
+   "why": "안목해변 창가에서 파도 보기",
+   "sido": "강원",
+   "q": "강릉 안목해변 카페",
+   "indoor": false
+  },
+  {
+   "emoji": "🐟",
+   "title": "구룡포 과메기",
+   "why": "해풍에 꾸덕하게 마른 제철이에요",
+   "sido": "경북",
+   "q": "구룡포 과메기",
+   "indoor": false
+  },
+  {
+   "emoji": "🦀",
+   "title": "영덕 대게",
+   "why": "대게 철이 시작됐어요",
+   "sido": "경북",
+   "q": "영덕 대게",
+   "indoor": false
+  },
+  {
+   "emoji": "🦪",
+   "title": "통영 굴",
+   "why": "굴 제철, 굴밥·굴전 한 상",
+   "sido": "경남",
+   "q": "통영 굴",
+   "indoor": false
+  },
+  {
+   "emoji": "🌊",
+   "title": "거제 겨울 바다",
+   "why": "요즘 숙소 검색이 뜨는 곳이에요",
+   "sido": "경남",
+   "q": "거제 가볼만한곳",
+   "indoor": false
+  },
+  {
+   "emoji": "🦪",
+   "title": "벌교 꼬막",
+   "why": "찬바람 불 때 차지게 올라요",
+   "sido": "전남",
+   "q": "벌교 꼬막",
+   "indoor": false
+  },
+  {
+   "emoji": "🌃",
+   "title": "여수 밤바다",
+   "why": "겨울 밤 낭만, 돌산대교 야경",
+   "sido": "전남",
+   "q": "여수 밤바다",
+   "indoor": false
+  },
+  {
+   "emoji": "🍲",
+   "title": "전주 콩나물국밥",
+   "why": "추운 아침엔 뜨끈한 한 그릇",
+   "sido": "전북",
+   "q": "전주 콩나물국밥",
+   "indoor": true
+  },
+  {
+   "emoji": "🍓",
+   "title": "논산 딸기 따기",
+   "why": "겨울 딸기가 나오기 시작해요",
+   "sido": "충남",
+   "q": "논산 딸기 체험",
+   "indoor": false
+  },
+  {
+   "emoji": "🦪",
+   "title": "천북 굴구이",
+   "why": "보령 천북 굴단지, 겨울 별미",
+   "sido": "충남",
+   "q": "천북 굴단지",
+   "indoor": false
+  },
+  {
+   "emoji": "🌅",
+   "title": "태안 꽃지 낙조",
+   "why": "해 짧은 겨울, 노을이 일찍 와요",
+   "sido": "충남",
+   "q": "꽃지해수욕장 낙조",
+   "indoor": false
+  },
+  {
+   "emoji": "🌺",
+   "title": "제주 동백꽃",
+   "why": "붉은 동백이 피기 시작해요",
+   "sido": "제주",
+   "q": "제주 동백 명소",
+   "indoor": false
+  },
+  {
+   "emoji": "🍊",
+   "title": "제주 감귤 따기",
+   "why": "귤 철 끝나기 전에 한 바구니",
+   "sido": "제주",
+   "q": "감귤따기 체험",
+   "indoor": false
+  },
+  {
+   "emoji": "🏯",
+   "title": "고궁 겨울 산책",
+   "why": "찬 공기에 처마가 더 또렷해요",
+   "sido": "서울",
+   "q": "경복궁 겨울",
+   "indoor": false
+  },
+  {
+   "emoji": "🐟",
+   "title": "자갈치 시장 겨울 생선",
+   "why": "방어·대방어 제철이에요",
+   "sido": "부산",
+   "q": "자갈치시장 방어",
+   "indoor": false
+  },
+  {
+   "emoji": "🌉",
+   "title": "수원 화성 야경",
+   "why": "성곽길 따라 밤 산책",
+   "sido": "경기",
+   "q": "수원화성 야경",
+   "indoor": false
+  }
+ ]
+}
