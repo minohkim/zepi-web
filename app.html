@@ -398,7 +398,7 @@ footer a { display: inline-block; padding: 12px 4px; }
 .loading { padding: 60px 16px; text-align: center; color: var(--muted); }
 
 /* Leaflet 기본 배치 (타일 없이 시군구 경계만 그려요) */
-.leaflet-container { position: relative; overflow: hidden; background: var(--bg); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; outline: 0; }
+.leaflet-container { position: relative; overflow: hidden; background: var(--bg); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; outline: 0; isolation: isolate; }
 .leaflet-pane, .leaflet-map-pane canvas, .leaflet-map-pane svg, .leaflet-layer, .leaflet-marker-icon { position: absolute; left: 0; top: 0; }
 .leaflet-pane { z-index: 400; }
 .leaflet-overlay-pane { z-index: 400; }
