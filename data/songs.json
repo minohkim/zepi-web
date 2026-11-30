@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "note": "바람소리 지금 이 노래. 이 파일이 원본이에요. 고치면 웹은 바로, 앱은 다음 실행 때 받아요. 태그: 날씨·시간·계절(rain snow fog wind cold clear sunset night dawn sea drive mountain spring summer autumn late winter xmas memory) · 마실거리(whisky highball wine sake makgeolli somaek beer coffee) · 불멍(campfire) · 옛 가요(retro) · 분위기/MBTI(calm singalong dreamy emotional groove classic free inst)",
  "songs": [
   {
@@ -4235,6 +4235,557 @@
    ],
    "year": 1939,
    "note": "신파극 주제가로 온 국민이 따라 부른 곡",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Ditto",
+   "artist": "NewJeans",
+   "tags": [
+    "mz",
+    "winter",
+    "snow",
+    "dreamy",
+    "emotional"
+   ],
+   "year": 2022,
+   "note": "캠코더로 찍은 겨울 같은 노래",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "title": "Hype Boy",
+   "artist": "NewJeans",
+   "tags": [
+    "mz",
+    "summer",
+    "free",
+    "groove"
+   ],
+   "year": 2022,
+   "note": "뉴진스를 알린 첫 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Super Shy",
+   "artist": "NewJeans",
+   "tags": [
+    "mz",
+    "summer",
+    "groove",
+    "free",
+    "clear"
+   ],
+   "year": 2023,
+   "note": "가볍게 통통 튀는 여름 노래",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "title": "ETA",
+   "artist": "NewJeans",
+   "tags": [
+    "mz",
+    "groove",
+    "drive",
+    "free"
+   ],
+   "year": 2023,
+   "note": "빠른 박자에 창문 열고",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "LOVE DIVE",
+   "artist": "IVE",
+   "tags": [
+    "mz",
+    "groove",
+    "free",
+    "singalong"
+   ],
+   "year": 2022,
+   "note": "떼창이 절로 나오는 후렴",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "I AM",
+   "artist": "IVE",
+   "tags": [
+    "mz",
+    "free",
+    "drive",
+    "singalong",
+    "clear"
+   ],
+   "year": 2023,
+   "note": "탁 트인 길 위에서 크게",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "ANTIFRAGILE",
+   "artist": "LE SSERAFIM",
+   "tags": [
+    "mz",
+    "groove",
+    "free"
+   ],
+   "year": 2022,
+   "note": "쿵쾅거리는 리듬에 기분 전환",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Supernova",
+   "artist": "aespa",
+   "tags": [
+    "mz",
+    "groove",
+    "drive",
+    "night"
+   ],
+   "year": 2024,
+   "note": "밤 드라이브에 볼륨 업",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Next Level",
+   "artist": "aespa",
+   "tags": [
+    "mz",
+    "groove",
+    "drive"
+   ],
+   "year": 2021,
+   "note": "MZ 드라이브 단골곡",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "TOMBOY",
+   "artist": "(여자)아이들",
+   "tags": [
+    "mz",
+    "groove",
+    "free"
+   ],
+   "year": 2022,
+   "note": "시원하게 내지르는 록 사운드",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Queencard",
+   "artist": "(여자)아이들",
+   "tags": [
+    "mz",
+    "groove",
+    "summer",
+    "singalong"
+   ],
+   "year": 2023,
+   "note": "자신감 충전용",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Welcome to the Show",
+   "artist": "DAY6",
+   "tags": [
+    "mz",
+    "emotional",
+    "singalong",
+    "night"
+   ],
+   "year": 2024,
+   "note": "콘서트 마지막 곡 같은 떼창",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "한 페이지가 될 수 있게",
+   "artist": "DAY6",
+   "tags": [
+    "mz",
+    "singalong",
+    "drive",
+    "free",
+    "emotional"
+   ],
+   "year": 2019,
+   "note": "역주행으로 MZ 노래방 1순위",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "예뻤어",
+   "artist": "DAY6",
+   "tags": [
+    "mz",
+    "emotional",
+    "night",
+    "memory"
+   ],
+   "year": 2017,
+   "note": "다시 차트에 오른 이별 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "HAPPY",
+   "artist": "DAY6",
+   "tags": [
+    "mz",
+    "clear",
+    "free",
+    "singalong"
+   ],
+   "year": 2024,
+   "note": "괜히 웃음 나는 날",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "고민중독",
+   "artist": "QWER",
+   "tags": [
+    "mz",
+    "groove",
+    "free",
+    "singalong"
+   ],
+   "year": 2024,
+   "note": "밴드 사운드로 신나게",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "APT.",
+   "artist": "로제 & Bruno Mars",
+   "tags": [
+    "mz",
+    "groove",
+    "singalong",
+    "free"
+   ],
+   "year": 2024,
+   "note": "술게임 아파트에서 온 세계 히트곡",
+   "places": [],
+   "lang": "en"
+  },
+  {
+   "title": "Dynamite",
+   "artist": "BTS",
+   "tags": [
+    "mz",
+    "groove",
+    "summer",
+    "free",
+    "clear"
+   ],
+   "year": 2020,
+   "note": "디스코풍 영어곡, 기분 좋은 날",
+   "places": [],
+   "lang": "en"
+  },
+  {
+   "title": "Butter",
+   "artist": "BTS",
+   "tags": [
+    "mz",
+    "groove",
+    "summer"
+   ],
+   "year": 2021,
+   "note": "버터처럼 부드럽게",
+   "places": [],
+   "lang": "en"
+  },
+  {
+   "title": "Seven",
+   "artist": "정국",
+   "tags": [
+    "mz",
+    "groove",
+    "night"
+   ],
+   "year": 2023,
+   "note": "요일 따라 흥얼거리게",
+   "places": [],
+   "lang": "en"
+  },
+  {
+   "title": "에잇",
+   "artist": "아이유",
+   "tags": [
+    "mz",
+    "emotional",
+    "dreamy",
+    "summer"
+   ],
+   "year": 2020,
+   "note": "여름의 끝자락 같은 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Love wins all",
+   "artist": "아이유",
+   "tags": [
+    "mz",
+    "emotional",
+    "calm"
+   ],
+   "year": 2024,
+   "note": "조용히 마음이 차오르는 발라드",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "그라데이션",
+   "artist": "10CM",
+   "tags": [
+    "mz",
+    "spring",
+    "dreamy",
+    "emotional"
+   ],
+   "year": 2022,
+   "note": "설렘이 번지는 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "신호등",
+   "artist": "이무진",
+   "tags": [
+    "mz",
+    "drive",
+    "emotional",
+    "singalong"
+   ],
+   "year": 2021,
+   "note": "초보 운전의 마음, 빨간불에서",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Love Lee",
+   "artist": "AKMU",
+   "tags": [
+    "mz",
+    "clear",
+    "free",
+    "spring"
+   ],
+   "year": 2023,
+   "note": "산뜻한 고백 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "손오공",
+   "artist": "SEVENTEEN",
+   "tags": [
+    "mz",
+    "groove",
+    "free",
+    "singalong"
+   ],
+   "year": 2023,
+   "note": "기운 빠질 때 한 방",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "Drowning",
+   "artist": "WOODZ",
+   "tags": [
+    "mz",
+    "emotional",
+    "night",
+    "rain"
+   ],
+   "year": 2023,
+   "note": "군대에서 역주행한 록 발라드",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "그대만 있다면",
+   "artist": "너드커넥션",
+   "tags": [
+    "mz",
+    "emotional",
+    "night",
+    "singalong"
+   ],
+   "year": 2019,
+   "note": "밴드 발라드로 MZ 노래방 단골",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "나의 X에게",
+   "artist": "경서",
+   "tags": [
+    "mz",
+    "emotional",
+    "calm",
+    "night"
+   ],
+   "year": 2022,
+   "note": "담담한 이별 노래",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "INVU",
+   "artist": "태연",
+   "tags": [
+    "mz",
+    "emotional",
+    "groove",
+    "night"
+   ],
+   "year": 2022,
+   "note": "세련된 이별 팝",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "건물 사이에 피어난 장미",
+   "artist": "H1-KEY",
+   "tags": [
+    "mz",
+    "spring",
+    "free",
+    "singalong"
+   ],
+   "year": 2023,
+   "note": "역주행한 응원가",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "title": "사랑인가 봐",
+   "artist": "멜로망스",
+   "tags": [
+    "mz",
+    "spring",
+    "emotional",
+    "clear"
+   ],
+   "year": 2022,
+   "note": "드라마 OST로 사랑받은 고백송",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "나만, 봄",
+   "artist": "볼빨간사춘기",
+   "tags": [
+    "mz",
+    "spring",
+    "dreamy"
+   ],
+   "year": 2019,
+   "note": "봄을 혼자 타는 노래",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "title": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야",
+   "artist": "장범준",
+   "tags": [
+    "mz",
+    "spring",
+    "emotional",
+    "drive"
+   ],
+   "year": 2019,
+   "note": "벚꽃길 드라이브",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "title": "EVERYTHING",
+   "artist": "검정치마",
+   "tags": [
+    "mz",
+    "dreamy",
+    "night",
+    "emotional",
+    "campfire"
+   ],
+   "year": 2017,
+   "note": "MZ가 사랑한 인디 명곡",
+   "places": [],
+   "lang": "ko"
+  },
+  {
+   "title": "입춘",
+   "artist": "한로로",
+   "tags": [
+    "mz",
+    "spring",
+    "emotional",
+    "free"
+   ],
+   "year": 2022,
+   "note": "봄의 문턱을 넘는 인디 록",
+   "places": [],
+   "lang": "ko",
+   "months": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "title": "NO PAIN",
+   "artist": "실리카겔",
+   "tags": [
+    "mz",
+    "groove",
+    "free",
+    "drive"
+   ],
+   "year": 2022,
+   "note": "인디 밴드 열풍의 대표곡",
    "places": [],
    "lang": "ko"
   }
