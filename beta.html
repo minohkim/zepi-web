@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0E8465">
-<script src="i18n.js?v=20261126c"></script>
+<script src="i18n.js?v=20261130a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>바람소리 베타 신청</title>
 <meta name="description" content="바람 따라 걷고, 소리처럼 남기고, 바람소리 베타 테스터를 모아요. 아이폰·갤럭시 모두 신청할 수 있어요.">
@@ -202,14 +202,17 @@ footer a { color: inherit; }
       });
       // 409 = 이미 같은 이메일·폰으로 신청함 → 신청된 걸로 봐요
       if (!r.ok && r.status !== 409) {
-        let j = {}; try { j = await r.json(); } catch (x) {}
-        throw new Error(j.message || ("HTTP " + r.status));
+        // 서버가 준 영어 원문은 화면에 내지 않고 번호만 넘겨요 (QA 11-30)
+        const he = new Error("HTTP " + r.status); he.status = r.status; throw he;
       }
       // 갤럭시: 서버가 바로 Firebase 테스터로 넣고 최신 빌드 초대 메일을 보내요 (실패해도 매시간 다시 해요)
       if (platform === "android" && VIA_FIREBASE) fetch(SB_URL + "/functions/v1/beta-sync", { method: "POST" }).catch(() => {});
       showDone(platform, email);
     } catch (err) {
-      showErr(t("신청이 안 됐어요. 잠시 뒤 다시 해 주세요. (") + err.message + ")");
+      // "Failed to fetch" 같은 브라우저 오류 글은 보여 주지 않아요. 연결 문제면 연결 안내, 서버가 거절했으면 번호만 (QA 11-30)
+      showErr(err && err.status
+        ? t("신청이 안 됐어요. 잠시 뒤 다시 해 주세요. 계속 안 되면 바람소리를 알려 준 분께 말씀해 주세요. (오류 번호 {code})", { code: err.status })
+        : t("신청을 보내지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요."));
       $("go").disabled = false;
       $("go").textContent = t("베타 신청하기");
     }
@@ -239,7 +242,7 @@ footer a { color: inherit; }
     }
     h += '<p class="hint">' + t("받는 주소: {email}", { email: email.replace(/[<>&"]/g, "") }) + '</p>' +
       (platform === "android" && VIA_FIREBASE
-        ? '<p class="hint">' + t("10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요. 한 시간마다 다시 보내요.") + "</p>"
+        ? '<p class="hint">' + t("10분이 지나도 메일이 없으면 스팸함·프로모션 탭을 봐 주세요. 그래도 없으면 바람소리를 알려 준 분께 카톡으로 말씀해 주세요.") + "</p>"
         : "") +
       '<p class="hint">' + t("기다리는 동안 <a href=\"./\">바람소리 웹</a>에서 이번 주 날씨·물때를 먼저 볼 수 있어요.") + "</p>";
     h += '<a class="btn" href="tester.html">' + t("설치하고 나서 할 일 보기") + "</a>";
