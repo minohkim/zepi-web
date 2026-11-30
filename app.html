@@ -459,6 +459,21 @@ body { margin: 0; }
   .aiwait{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
   .aibar{width:100%;height:10px;border-radius:8px;background:color-mix(in srgb,var(--ink,#222) 10%,transparent);overflow:hidden}
   .aibar i{display:block;height:100%;background:var(--leaf,#0E8465);transition:width .9s linear}
+  /* 365개의 오늘 (11-30) */
+  .t365{display:block;width:100%;text-align:left;cursor:pointer;background:#FFFBF3;border:1px solid #EDE3CF;font:inherit;color:inherit;margin:10px 0}
+  .t365head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8A6A3A;margin-bottom:6px}
+  .t365head span{color:var(--muted,#6b6b6b);font-size:12px}
+  .t365text{font-size:16px;line-height:1.6;font-weight:600}
+  .t365by{font-size:13px;color:#8A6A3A;margin-top:4px}
+  .t365modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+  .t365sheet{background:#fff;border-radius:20px;overflow:hidden;max-width:min(480px,100%);max-height:100%;display:flex;flex-direction:column}
+  .t365sheet img{width:100%;height:auto;max-height:75vh;object-fit:contain;background:#f6f2ea}
+  .t365note{font-size:13px;color:#6b6b6b;padding:8px 16px 0}
+  .t365btns{display:flex;justify-content:space-between;padding:10px 12px}
+  .t365btns .btn{min-height:44px;min-width:88px}
+  .t365toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:10000}
+  .trendrow{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:6px 0}
+  .trendrow span{font-size:20px}
 </style>
 </head>
 <body>
@@ -2404,7 +2419,7 @@ body { margin: 0; }
 <script src="js/lunar.js?v=20261126a"></script>
 <script src="js/report.js?v=20261126a"></script>
 <script src="js/today-line.js?v=20261127a"></script>
-<script src="js/today.js?v=20261130a"></script>
+<script src="js/today.js?v=20261130b"></script>
 <script src="js/sea.js?v=20261127a"></script>
 <script src="js/docs.js?v=20261126a"></script>
 <script src="js/plan.js?v=20261126c"></script>
