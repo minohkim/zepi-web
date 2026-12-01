@@ -535,6 +535,7 @@
   let courseBand = (() => { try { const b = localStorage.getItem("zCourseBand"); return BANDS.some((x) => x[0] === b) ? b : "auto"; } catch (e) { return "auto"; } })();
   function songHtml() {
     const list = songCtx ? songsNow(songCtx.k, songCtx.o, songSeed) : [];
+    shownSongs = list.map((x) => x.song);
     const night = !songFire && songCtx && drinkNight(songCtx.k, songCtx.o);
     const retro = !songFire && songCtx && retroNight(songCtx.k, songCtx.o);
     const head = songFire ? t("🔥 불멍하며 듣는 노래") : retro ? (night && songDrinks.includes("makgeolli") ? t("🍚 막걸리 한 잔에 옛 노래") : t("📻 그 시절 옛 노래")) : night ? (songDrinks.length === 1 ? t("{d} 한 잔 생각나는 밤", { d: (DRINKS.find((d) => d[0] === songDrinks[0]) || ["", ""])[1] }) : t("🥃 술 생각나는 밤")) : (list[0] ? list[0].why : "");
@@ -552,7 +553,7 @@
         ((i || night || songFire || retro) ? ' <span class="muted">· ' + esc(x.why) + "</span>" : "") + '</div><span class="songact">' +
         '<button type="button" class="btn" data-like="' + esc(songKey(x.song)) + '" aria-pressed="' + songLiked.includes(songKey(x.song)) + '" aria-label="' + esc(t("좋아요")) + ": " + esc(x.song.title) + '">' + (songLiked.includes(songKey(x.song)) ? "♥" : "♡") + "</button>" +
         '<button type="button" class="btn" data-ban="' + esc(songKey(x.song)) + '" aria-label="' + esc(t("이 노래 그만")) + ": " + esc(x.song.title) + '">✕</button>' +
-        '<a class="btn" href="' + youtube(x.song.artist + " " + x.song.title) + '" ' + ext + ' aria-label="' + esc(t("유튜브에서 듣기")) + ": " + esc(x.song.title) + '">▶</a></span></div>').join("") + tools;
+        '<button type="button" class="btn" data-dsong="' + i + '" aria-label="' + esc(t("노래 이야기와 듣기")) + ": " + esc(x.song.title) + '">▶</button></span></div>').join("") + tools;
   }
   // ---------- 다녀온 사람들 블로그 (목록은 누구나, 요약은 로그인한 사람만) ----------
   const blogData = {}; // 검색어 → { items, sum, err, busy, sumBusy, sumErr }
@@ -606,20 +607,99 @@
     const p = courseList[courseIdx % Math.max(1, courseList.length)];
     if (!p) return '<article class="card2 course"><h2>' + esc(t("지금 딱 좋은 코스")) + "</h2>" + bands + '<p class="muted">' + esc(t("이 거리에는 지금 맞는 코스가 없어요. 다른 거리를 골라 보세요.")) + "</p></article>";
     const c = p.c;
-    const map = (q) => naverMap(q);
+    shownCourse = c;
     const how = p.drive === -2 ? t("⛴️ 배로 가는 섬") : p.drive < 0 ? t("✈️ 비행기 + 렌터카") : t("차로 약 {n}분", { n: p.drive });
     return '<article class="card2 course"><h2>' + esc(t("지금 딱 좋은 코스")) + "<small>" + esc(how) + (c.days === 2 ? " · " + esc(t("1박")) : "") +
       (courseList.length > 1 ? " · " + (courseIdx % courseList.length + 1) + "/" + courseList.length : "") + "</small></h2>" + bands +
       '<div class="ctitle">' + esc(tOpt(c.title)) + ' <span class="muted">' + esc(tOpt(c.area)) + "</span></div>" +
       (c.line ? "<div>" + esc(tOpt(c.line)) + "</div>" : "") +
       (p.why.length ? '<div class="chips">' + p.why.map((w) => '<span class="pill">' + esc(w) + "</span>").join("") + "</div>" : "") +
-      '<ol class="cstops">' + c.stops.map((st) => '<li><b>' + esc(st.time) + '</b> <a href="' + map(st.q) + '" ' + ext + ">" + esc(st.name) + '</a><div class="muted">' + esc(st.note) + "</div></li>").join("") + "</ol>" +
+      '<ol class="cstops">' + c.stops.map((st, si) => '<li><b>' + esc(st.time) + '</b> <button type="button" class="linkbtn" data-dstop="' + si + '">' + esc(st.name) + '</button><div class="muted">' + esc(st.note) + "</div></li>").join("") + "</ol>" +
       (c.eat ? '<div class="muted">🍽️ ' + esc(c.eat) + "</div>" : "") +
       (c.story ? '<div class="cstory">' + esc(c.story) + "</div>" : "") +
       blogHtml(c) +
       '<div class="chips">' + (courseList.length > 1 ? '<button type="button" data-course-next>' + esc(t("다른 코스")) + "</button>" : "") +
       (p.drive < 0 ? "" : '<a href="https://map.naver.com/p/directions/-/' + c.lng + "," + c.lat + "," + encodeURIComponent(c.stops[0] ? c.stops[0].name : c.title) + ',,/-/car" ' + ext + ">🚗 " + esc(t("길찾기")) + "</a>") + "</div></article>";
   }
+  // ---------- 앱 안 상세 (기획서 12-01 용두사미 6곳) ----------
+  let shownSongs = [], shownCourse = null, shownActs = [];
+  async function regionCenter(name, sido) {
+    const rs = await regions();
+    const r = rs.find((x) => x.n === name && (!sido || String(x.s).startsWith(sido))) || rs.find((x) => x.n === name);
+    if (!r) return null;
+    if (!r.ll) {
+      let polys = r.p;
+      if (typeof polys === "string") { try { polys = r.p = JSON.parse(polys); } catch (e) { return null; } }
+      let sx = 0, sy = 0, n = 0;
+      for (const poly of polys || []) for (let i = 0; i < (poly[0] || []).length; i += 2) { sx += poly[0][i]; sy += poly[0][i + 1]; n++; }
+      if (!n) return null;
+      r.ll = [sy / n, sx / n];
+    }
+    return { lat: r.ll[0], lng: r.ll[1], sido: r.s, name: r.n };
+  }
+  const TAGW = { rain: "비 오는 날", snow: "눈 오는 날", fog: "안개 낀 날", wind: "바람 부는 날", cold: "추운 날", clear: "맑은 날", sunset: "노을 질 때", night: "밤", dawn: "새벽", sea: "바다", drive: "드라이브", mountain: "산", spring: "봄", summer: "여름", autumn: "가을", late: "늦가을", winter: "겨울", xmas: "성탄 무렵", memory: "옛 생각 날 때", campfire: "불멍", coffee: "커피 한 잔", makgeolli: "막걸리", whisky: "위스키", beer: "맥주", calm: "조용히", singalong: "따라 부르기", retro: "옛 가요" };
+  async function openDetail(el) {
+    const D = window.ZDETAIL, l = ZLOC.cur || ZLOC.init();
+    const me = l && l.src !== "default" ? l : null;
+    if (el.hasAttribute("data-dsong")) {
+      const s = shownSongs[+el.dataset.dsong];
+      if (!s) return;
+      const facts = [];
+      if (s.note) facts.push(["📖", s.note]);
+      if (s.year) facts.push(["📅", t("{y}년에 나온 노래 · {n}년 전", { y: s.year, n: new Date().getFullYear() - s.year })]);
+      if (s.places && s.places.length) {
+        const c = await regionCenter(s.places[0], s.sido);
+        if (c && me) { const km = D.distKm(me.lat, me.lng, c.lat, c.lng); facts.push(["📍", km < 15 ? t("노래 속 {p}, 지금 바로 여기예요", { p: tOpt(c.name) }) : t("노래 속 {p}까지 약 {km}km · 차로 {n}분쯤", { p: tOpt(c.name), km: Math.round(km), n: D.driveMin(km) })]); }
+        else if (c) facts.push(["📍", t("노래 속 장소: {p}", { p: tOpt(c.sido) + " " + tOpt(c.name) })]);
+      } else if (s.sido) facts.push(["📍", t("{p}의 노래예요", { p: tOpt(s.sido) })]);
+      const moods = (s.tags || []).filter((x) => TAGW[x]).slice(0, 4).map((x) => t(TAGW[x]));
+      if (moods.length) facts.push(["🎧", t("이럴 때 어울려요: {x}", { x: moods.join(", ") })]);
+      if (!facts.length) facts.push(["🎧", t("지금 날씨와 시간에 맞춰 골랐어요")]);
+      D.open({ title: s.title, emoji: "🎵", sub: s.artist, facts, tour: false, weather: false, nearby: false, locate: false,
+        links: [{ label: "▶ " + t("유튜브에서 듣기"), href: youtube(s.artist + " " + s.title) }] });
+      return;
+    }
+    if (el.hasAttribute("data-dstop")) {
+      const c = shownCourse, i = +el.dataset.dstop, st = c && c.stops[i];
+      if (!st) return;
+      const nx = c.stops[i + 1];
+      D.open({ title: st.name, emoji: "🚩", sub: t("{c} · {n}번째 정류지", { c: tOpt(c.title), n: i + 1 }), query: st.q + " " + (c.area || ""), around: [c.lat, c.lng], wxAt: [c.lat, c.lng],
+        facts: [["🕘", t("코스에서 {x}에 들르는 곳", { x: st.time })], ...(st.note ? [["💡", st.note]] : []), ["➡️", nx ? t("다음은 {x} ({y})", { x: nx.name, y: nx.time }) : t("여기가 코스의 마지막이에요")]] });
+      return;
+    }
+    if (el.hasAttribute("data-dacti")) {
+      const a = shownActs[+el.dataset.dacti];
+      if (!a) return;
+      const k = kst(new Date());
+      const left = a.daily ? null : actLeft(a, k);
+      const facts = [];
+      if (left != null) facts.push(["⏳", left <= 0 ? t("오늘이 마지막이에요") : t("{m}월 {d}일까지 · {n}일 남았어요", { m: Math.floor(a.to / 100), d: a.to % 100, n: left }), left <= 7]);
+      if (a.why) facts.push(["💡", tOpt(a.why)]);
+      facts.push([a.indoor ? "🏠" : "🌲", a.indoor ? t("비 와도 할 수 있어요") : t("바깥에서 하는 거라 날씨를 봐야 해요")]);
+      const kw = (a.go !== "wizard" && a.arg) || a.title;
+      const at = [l.lat, l.lng];
+      D.open({ title: tOpt(a.title), emoji: a.emoji, facts, query: kw, tour: false, nearby: false, locate: false, wxAt: at,
+        spots: D.signed() ? async () => {
+          const j = await D.proxy("/datago/B551011/KorService2/searchKeyword2?" + D.common + "&numOfRows=40&arrange=O&keyword=" + encodeURIComponent(kw));
+          return D.itemsOf(j).filter((m) => +m.mapy).map((m) => ({ m, km: D.distKm(at[0], at[1], +m.mapy, +m.mapx) })).sort((x, y) => x.km - y.km).slice(0, 3)
+            .map(({ m, km }) => ({ title: String(m.title).trim(), sub: String(m.addr1 || "").split(" ").slice(0, 2).join(" ") + " · " + D.kmTxt(km) + "km · " + t("차로 {n}분쯤", { n: D.driveMin(km) }),
+              opts: { title: String(m.title).trim(), emoji: a.emoji, lat: +m.mapy, lng: +m.mapx, addr: m.addr1 || "" } }));
+        } : null });
+      return;
+    }
+    if (el.hasAttribute("data-dorigin")) {
+      const [fn, o] = el.dataset.dorigin.split("|");
+      const f = DATA.foods.find((x) => x.name === fn);
+      if (!f) return;
+      const c = await regionCenter(o);
+      const facts = [["📅", t("제철 {x}", { x: f.months.map((m) => t("{m}월", { m })).join("·") })]];
+      if (f.note) facts.push(["💡", tOpt(f.note)]);
+      if (c && me) { const km = D.distKm(me.lat, me.lng, c.lat, c.lng); facts.push(["📍", km < 15 ? t("여기가 산지예요 ({x})", { x: tOpt(o) }) : t("산지 {x}까지 약 {km}km · 차로 {n}분쯤", { x: tOpt(o), km: Math.round(km), n: D.driveMin(km) })]); }
+      D.open({ title: tOpt(o) + " " + tOpt(f.name), emoji: f.emoji, sub: t("이달의 제철 산지"), lat: c && c.lat, lng: c && c.lng, query: o + " " + f.query, tour: false, locate: false,
+        facts, links: [{ label: "🍽️ " + t("{x} {y} 맛집 찾아보기", { x: tOpt(o), y: tOpt(f.name) }), href: naverMap(o + " " + f.query) }] });
+    }
+  }
+
   function bindExtra(root) {
     if (root.dataset.extra) return; // root 는 그대로라 한 번만 붙여요
     root.dataset.extra = "1";
@@ -630,6 +710,8 @@
       const s2 = $("songBox").querySelector("[data-mbti]"); if (s2) s2.focus();
     });
     root.addEventListener("click", (e) => {
+      const dd = e.target.closest("[data-dsong],[data-dstop],[data-dacti],[data-dorigin]");
+      if (dd && window.ZDETAIL) { e.preventDefault(); openDetail(dd); return; }
       const el = e.target.closest("[data-shuffle],[data-course-next],[data-band],[data-cheers],[data-drink],[data-fire],[data-retro],[data-like],[data-ban],[data-blog],[data-blog-login]");
       if (!el) return;
       if (el.hasAttribute("data-blog-login")) { ZAPP.openLogin(); return; }
@@ -898,15 +980,16 @@
       // 지금 즐길 거리
       h += '<article class="card2"><h2>' + esc(t("지금 즐길 거리")) + "<small>" + esc(t("끝나 가는 것부터")) + "</small></h2>";
       if (acts.length) {
+        shownActs = [];
         h += '<dl class="kv" style="grid-template-columns:auto 1fr">' + acts.map((a) => {
           const left = a.daily ? 999 : actLeft(a, k);
           let href = "";
           if (a.go === "tide") href = "#sea";
           else if (a.go === "sky") href = "#skyCard";
           // wizard 의 arg(camp·spa·sea·valley)는 앱 마법사용 영어 키라 검색어로 쓰지 않아요
-          else href = naverSearch((a.go !== "wizard" && a.arg) || a.title);
-          const isExt = !href.startsWith("#");
-          return "<dt>" + a.emoji + '</dt><dd><a href="' + esc(href) + '" ' + (isExt ? ext : "") + ' data-act="' + esc(a.go) + '"><b>' + esc(tOpt(a.title)) + "</b></a>" + (left <= 14 ? ' <span class="pill warn">' + esc(t("{n}일 남음", { n: left })) + "</span>" : "") + '<div class="muted">' + esc(tOpt(a.why)) + "</div></dd>";
+          else { shownActs.push(a); href = "#act" + (shownActs.length - 1); }
+          const isExt = false;
+          return "<dt>" + a.emoji + '</dt><dd><a href="' + esc(href) + '" ' + (isExt ? ext : "") + ' data-act="' + esc(a.go) + '"' + (href.startsWith("#act") ? ' data-dacti="' + (shownActs.length - 1) + '"' : "") + "><b>" + esc(tOpt(a.title)) + "</b></a>" + (left <= 14 ? ' <span class="pill warn">' + esc(t("{n}일 남음", { n: left })) + "</span>" : "") + '<div class="muted">' + esc(tOpt(a.why)) + "</div></dd>";
         }).join("") + "</dl>";
       } else h += '<div class="muted">' + esc(t("지금은 딱 맞는 게 없어요.")) + "</div>";
       h += "</article>";
@@ -922,7 +1005,7 @@
       // 제철 음식
       h += '<article class="card2"><h2>' + esc(t("이달의 제철")) + "<small>" + esc(t("{m}월", { m: k.m })) + "</small></h2>";
       h += foods.map((f) => '<div><b>' + f.emoji + " " + esc(tOpt(f.name)) + '</b> <span class="muted">' + esc(tOpt(f.note)) + '</span><div class="chips" style="margin-top:4px">' +
-        f.origins.map((o) => '<a href="' + naverMap(o + " " + f.query) + '" ' + ext + ">📍 " + esc(o) + "</a>").join("") + "</div></div>").join("");
+        f.origins.map((o) => '<button type="button" data-dorigin="' + esc(f.name + "|" + o) + '">📍 ' + esc(tOpt(o)) + "</button>").join("") + "</div></div>").join("");
       h += "</article>";
 
       // 노래

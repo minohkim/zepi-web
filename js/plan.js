@@ -510,8 +510,8 @@ JSON 하나만 답해:
     return '<li class="pitem' + (done ? " done" : "") + '"><label class="ptime"><input type="checkbox" data-done="' + id + '"' + (done ? " checked" : "") + '><b>' + esc(it.time || "") + '</b></label><div class="pbody"><div class="ptitle"><span aria-hidden="true">' + (Object.prototype.hasOwnProperty.call(KIND, it.kind) ? KIND[it.kind] : "📍") + "</span> " + esc(it.title) +
       (it.drive_min ? ' <span class="muted">· ' + esc(t("이동 {n}분", { n: it.drive_min })) + "</span>" : "") + (it.stay_min ? ' <span class="muted">· ' + esc(t("머물기 {n}분", { n: it.stay_min })) + "</span>" : "") + "</div>" +
       (it.why ? '<div class="pwhy">' + esc(it.why) + "</div>" : "") + (it.tip ? '<div class="ptip">💡 ' + esc(it.tip) + "</div>" : "") +
-      (it.options && it.options.length ? '<div class="chips">' + it.options.map((o) => '<a href="' + naverSearch(o) + '" ' + ext + ">🎲 " + esc(o) + "</a>").join("") + "</div>" : "") +
-      (has ? '<div class="chips"><a href="' + naverSearch(it.title) + '" ' + ext + ">" + esc(t("네이버 지도")) + '</a><a href="https://map.naver.com/p/directions/-/' + it.lng + "," + it.lat + "," + encodeURIComponent(it.title) + ',,/-/car" ' + ext + ">" + esc(t("길찾기")) + "</a></div>" : "") +
+      (it.options && it.options.length ? '<div class="chips">' + it.options.map((o, oi) => '<button type="button" data-opt="' + id + "|" + oi + '">🎲 ' + esc(o) + "</button>").join("") + "</div>" : "") +
+      (has ? '<div class="chips"><button type="button" data-pinfo="' + id + '">' + esc(t("자세히")) + '</button><a href="https://map.naver.com/p/directions/-/' + it.lng + "," + it.lat + "," + encodeURIComponent(it.title) + ',,/-/car" ' + ext + ">" + esc(t("길찾기")) + "</a></div>" : "") +
       "</div></li>";
   }
   function viewPlan() {
@@ -618,12 +618,69 @@ JSON 하나만 답해:
     st.plan = plan; st.done = []; st.day = 0; st.step = "plan";
     busy = false; planChanged(); render();
   }
+  // ---------- 일정 칸 상세 · 🎲 대안 비교와 '이걸로 바꾸기' (기획서 12-01) ----------
+  function rawItem(id) {
+    const p = st.plan;
+    if (!p) return null;
+    let m = /^d(\d+)i(\d+)$/.exec(id);
+    // 화면 번호(normPlan 이 빈 칸을 뺀 뒤)를 원래 목록 번호로
+    const at = (list, n) => {
+      if (!Array.isArray(list)) return null;
+      let c = -1;
+      for (let k = 0; k < list.length; k++) {
+        const x = list[k];
+        if (x && typeof x === "object" && ((typeof x.title === "string" && x.title) || typeof x.title === "number" || x.kind === "free")) c++;
+        if (c === n) return { list, i: k };
+      }
+      return null;
+    };
+    if (m) { const day = (p.days || [])[+m[1]]; return day ? at(day.items, +m[2]) : null; }
+    m = /^b(\d+)$/.exec(id);
+    if (m) return at(p.plan_b, +m[1]);
+    return null;
+  }
+  async function openItem(d) {
+    const ref = rawItem((d.opt || d.pinfo).split("|")[0]);
+    if (!ref) return;
+    const raw = ref.list[ref.i];
+    const it = normPlan({ days: [{ items: [raw] }] }).days[0].items[0];
+    if (!it) return;
+    const anchor = ref.list.map((x) => normPlan({ days: [{ items: [x] }] }).days[0].items[0]).find((x) => x && Number.isFinite(x.lat));
+    const around = anchor ? [anchor.lat, anchor.lng] : null;
+    const bk = await baek();
+    const isBaek = (name) => Object.values(bk).some((l) => l.some((x) => x[0] === name));
+    if (d.pinfo) {
+      const facts = [];
+      if (it.time) facts.push(["🕘", t("{x}에 들르는 곳", { x: it.time }) + (it.stay_min ? " · " + t("머물기 {n}분", { n: it.stay_min }) : "")]);
+      if (isBaek(it.title)) facts.push(["🏮", t("30년 넘게 한자리를 지켜 온 가게라 중소벤처기업부가 백년가게로 지정했어요")]);
+      if (it.why) facts.push(["💡", it.why]);
+      if (it.tip) facts.push(["📝", it.tip]);
+      ZDETAIL.open({ title: it.title, emoji: Object.prototype.hasOwnProperty.call(KIND, it.kind) ? KIND[it.kind] : "📍", lat: it.lat, lng: it.lng, around, facts });
+      return;
+    }
+    const oi = +d.opt.split("|")[1], o = it.options[oi];
+    if (!o) return;
+    const others = it.options.filter((x) => x !== o);
+    const facts = [["🕘", t("{x}쯤 비워 둔 시간에 들를 만한 곳", { x: it.time || "" })]];
+    if (isBaek(o)) facts.push(["🏮", t("30년 넘게 한자리를 지켜 온 가게라 중소벤처기업부가 백년가게로 지정했어요")]);
+    if (it.why) facts.push(["💡", it.why]);
+    if (others.length) facts.push(["🔁", t("다른 대안: {x}", { x: others.join(", ") })]);
+    ZDETAIL.open({ title: o, emoji: "🎲", sub: t("{x} 비워둠 칸의 대안", { x: it.time || "" }), around, wxAt: around, facts,
+      primary: { label: "🔁 " + t("이걸로 바꾸기"), run: (pos) => {
+        const cur = ref.list[ref.i];
+        if (!cur) return;
+        const keep = [...others, ...(it.kind === "free" ? [] : [it.title])];
+        ref.list[ref.i] = { ...cur, title: o, kind: "spot", why: t("비워 둔 시간에 고른 곳"), tip: "", lat: pos ? +pos[0].toFixed(5) : undefined, lng: pos ? +pos[1].toFixed(5) : undefined, options: keep, stay_min: cur.stay_min || 60 };
+        planChanged(); render();
+      } } });
+  }
   document.addEventListener("click", async (e) => {
     const root = $("planRoot");
     if (!root || !root.contains(e.target)) return;
     const b = e.target.closest("button,[data-done]");
     if (!b) return;
     const d = b.dataset;
+    if ((d.opt || d.pinfo) && window.ZDETAIL) { openItem(d); return; }
     if (d.go) { st.step = d.go; errMsg = ""; save(); render(); return; }
     if (d.when) { st.when = d.when; save(); render(); return; }
     if (d.max) { st.maxMin = +d.max; save(); render(); return; }
