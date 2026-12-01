@@ -57,7 +57,8 @@
     ["sea", "🌊", "바다·해변", "해변 산책·노을", [12], ["해변", "해수욕장", "해안", "등대", "바다", "섬"], "자연", { sea: 1 }],
     ["forest", "🌲", "숲·휴양림", "휴양림·수목원", [12, 32], ["휴양림", "숲", "수목원", "자연"], "자연", { rural: 1 }],
     ["trek", "🥾", "산·트레킹", "등산·둘레길", [12], ["산", "둘레길", "트레킹", "국립공원", "오름", "길"], "자연", { rural: 1 }],
-    ["valley", "💧", "계곡·호수", "물가에서 쉬기", [12], ["계곡", "호수", "폭포", "저수지", "강"], "자연", { rural: 1 }],
+    ["valley", "💧", "쉴 만한 물가", "계곡·호수·폭포", [12], ["계곡", "호수", "폭포", "저수지", "강"], "자연", { rural: 1 }],
+    ["meadow", "🌾", "푸른 풀밭", "들판·초원·억새 평원", [12], ["초원", "목장", "들판", "억새", "평원", "풀밭", "습지"], "자연", { rural: 1 }],
     ["bloom", "🌸", "꽃·단풍 풍경", "제철 풍경 명소", [12, 15], ["꽃", "축제", "단풍", "정원", "공원", "억새", "수국", "벚꽃"], "자연"],
     ["camp", "🏕️", "캠핑·차박", "캠핑장·노지", [12], ["캠핑", "야영"], "액티비티", { camping: 1, rural: 1 }],
     ["sea_fish", "🎣", "낚시", "바다·민물", [28, 12], ["낚시", "방파제", "갯바위", "좌대", "포구", "항"], "액티비티", { sea: 1 }],
@@ -316,7 +317,8 @@
 - 시간은 앞뒤가 맞아야 해: 다음 칸 time = 앞 칸 time + stay_min + 다음 칸 drive_min. drive_min은 직선 어림을 참고해 현실적으로.
 - 간조 앞뒤 2시간은 갯벌·낚시 황금시간, 일몰 30분 전엔 노을 볼 자리. 이런 "시간이 정해진 것"을 먼저 박고 나머지를 맞춰.
 - 토요일 아침 출발은 정체를 피해 이르게, 일요일 귀가는 정체 전(대개 15시 전 출발)으로. 하루 운전 한계를 넘기지 마.
-- 하루에 한 칸은 kind "free"(비워둠). options에 그 근처 목록 장소 2~3개 이름을 넣어서 현장에서 고르게 해.
+- 느린 여행이야: 하루에 들르는 장소(spot·food·fish·walk·view·cafe)는 많아야 3곳. 빨리 많이 보는 일정 말고, 한 곳에 오래 머무르게 stay_min을 넉넉히.
+- 하루에 한 칸은 kind "free"(비워둠) 60분: "아무것도 안 하는 1시간". why는 쉬는 이유 한 줄(예: "물가에 앉아 바람 소리 듣기"). options에 그 근처 목록 장소 2~3개 이름을 넣어서 마음이 동하면 현장에서 고르게 해.
 - 먹거리 칸은 "갈 만한 곳" 중 kind가 "백년가게"로 시작하는 곳(30년 넘은 중기부 지정 노포)이 있으면 우선 넣고, why에 노포라는 점을 살려 써.
 - 술은 운전이 끝난 뒤 숙소에서만. 밤 기온이 낮거나 비 예보면 챙길 것·plan_b에 반영.
 - why: 왜 이 시간에 여기인지 구체적으로 한 줄 (예: "간조 13:40, 물 빠진 갯벌이 가장 넓을 때"). 뻔한 소개 문구 금지.
@@ -393,7 +395,7 @@ JSON 하나만 답해:
       items.push({ time: hm(tm), title: s ? s.title : c.full, why: low ? t("간조 {time} 앞뒤로", { time: low }) : c.full, kind: low ? "fish" : "spot", lat: s ? s.lat : c.lat, lng: s ? s.lng : c.lng, stay_min: 120, drive_min: c.driveMin });
       tm = new Date(tm.getTime() + 120 * 60e3);
     }
-    items.push({ time: hm(tm), title: t("비워둠"), why: t("가서 정하기"), kind: "free", options: picks.flatMap((c) => c.spots.slice(1, 3).map((s) => s.title)) });
+    items.push({ time: hm(tm), title: t("비워둠"), why: t("아무것도 안 하는 1시간"), kind: "free", stay_min: 60, options: picks.flatMap((c) => c.spots.slice(1, 3).map((s) => s.title)) });
     const stay = picks.flatMap((c) => c.stays)[0];
     if (stay && nightsOf(st.when) > 0) items.push({ time: (picks[0].weather && picks[0].weather.sunset) ? hm(new Date(new Date(ymd(day) + "T" + picks[0].weather.sunset + ":00").getTime() - 30 * 60e3)) : "17:00", title: stay.title, why: t("해 지기 전에 체크인"), kind: "stay", lat: stay.lat, lng: stay.lng });
     return { title: picks.map((c) => c.name).join(" + "), hook: "", days: [{ label: fmtDay.format(day), items }], plan_b: [], prep: [], packing: [] };

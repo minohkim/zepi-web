@@ -10203,5 +10203,30 @@
   "until {n} min before sunrise",
   "到日出前{n}分钟",
   "日の出{n}分前まで"
+ ],
+ "아무것도 안 하는 1시간": [
+  "An hour of doing nothing",
+  "什么都不做的一小时",
+  "何もしない1時間"
+ ],
+ "쉴 만한 물가": [
+  "Still waters to rest by",
+  "可以休息的水边",
+  "憩いの水辺"
+ ],
+ "계곡·호수·폭포": [
+  "Valleys, lakes & falls",
+  "溪谷·湖泊·瀑布",
+  "渓谷・湖・滝"
+ ],
+ "푸른 풀밭": [
+  "Green pastures",
+  "青草地",
+  "緑の牧場"
+ ],
+ "들판·초원·억새 평원": [
+  "Fields, meadows & silver grass",
+  "田野·草原·芒草平原",
+  "野原・草原・ススキ野"
  ]
 }
