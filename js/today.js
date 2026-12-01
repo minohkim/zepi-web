@@ -621,6 +621,43 @@
       '<div class="chips">' + (courseList.length > 1 ? '<button type="button" data-course-next>' + esc(t("다른 코스")) + "</button>" : "") +
       (p.drive < 0 ? "" : '<a href="https://map.naver.com/p/directions/-/' + c.lng + "," + c.lat + "," + encodeURIComponent(c.stops[0] ? c.stops[0].name : c.title) + ',,/-/car" ' + ext + ">🚗 " + esc(t("길찾기")) + "</a>") + "</div></article>";
   }
+  // ---------- 오늘 밤 하늘 별 카드 (기획서 12-01, 앱 weather_board _starCard 와 같은 모양) ----------
+  function starCardHtml(N, now, k, l, wx, air) {
+    const all = N.things(now, l.lat, l.lng), pk = N.pick(all);
+    const hr = wx && wx.hourly, times = arr(hr, "time");
+    const hk = k.y + "-" + String(k.m).padStart(2, "0") + "-" + String(k.d).padStart(2, "0") + "T" + String(k.h).padStart(2, "0") + ":00";
+    const hi = times.indexOf(hk);
+    const code = wx && wx.current ? wx.current.weather_code : hi >= 0 ? arr(hr, "weather_code")[hi] : -1;
+    const pop = hi >= 0 ? (arr(hr, "precipitation_probability")[hi + 1] || 0) : 0;
+    const A = window.Astronomy, ill = A ? A.Illumination(A.Body.Moon, now).phase_fraction : 0;
+    const moon = all.find((x) => x.kind === "moon");
+    const sc = N.score({ code: code == null ? -1 : code, pop, humidity: wx && wx.current ? wx.current.relative_humidity_2m : null, pm25: air && air.pm25, moonLit: ill, moonUp: !!moon, urban: 0.5 });
+    const clear = code >= 0 && code <= 1 && pop < 20;
+    const mt = N.meteorNear(k), ss = N.season(k.m);
+    const moonLine = "🌙 " + t("달 {n}%", { n: Math.round(ill * 100) }) + (moon ? " · " + tOpt(N.where(moon)) : " · " + t("지금은 지평선 아래"));
+    let h = '<article class="card2" id="skyCard">';
+    if (!clear || !pk) {
+      const nx = (() => { const d = wx && wx.daily; if (!d) return ""; for (let i = 1; i < (d.time || []).length; i++) if (d.weather_code[i] <= 1 && (d.precipitation_probability_max[i] || 0) < 20) return new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "Asia/Seoul" }).format(new Date(d.time[i] + "T12:00:00+09:00")); return ""; })();
+      h += "<h2>🌥️ " + esc(t("오늘 밤하늘")) + "</h2><div>" + esc(code >= 0 ? (nx ? t("오늘 밤은 구름이 많아요. {d} 밤 맑음 예보", { d: nx }) : t("오늘 밤은 구름이 많아요.")) : t("날씨를 못 받아서 별 보기 좋은지는 몰라요.")) + "</div>";
+      h += '<div class="muted">' + esc(moonLine) + "</div>";
+    } else {
+      const m = pk.main, dawn = k.h < 7 && m.name === "금성";
+      const until = N.visibleUntil(m.name, now, l.lat, l.lng);
+      const untilTxt = until.sunrise ? t("해 뜨기 {n}분 전까지", { n: Math.max(0, Math.round((until.at - now) / 60e3)) }) : t("{time}까지", { time: fmtTime.format(until.at) });
+      h += "<h2>🌟 " + esc(dawn ? t("새벽별") + " · " : "") + esc(t("지금 {x}", { x: tOpt(N.where(m)) })) + "<small>" + esc(t("별 보기 {n}점 · {w}", { n: sc.score, w: t(sc.word) })) + "</small></h2>";
+      h += '<div class="ctitle">✨ ' + esc(tOpt(m.name)) + (m.alias ? " (" + esc(tOpt(m.alias)) + ")" : "") + ' <span class="muted">' + esc(t("{m}등급 · 높이 {n}°", { m: m.mag.toFixed(1), n: Math.round(m.alt) })) + "</span></div>";
+      if (N.LINES[m.name]) h += "<div>" + esc(tOpt(N.LINES[m.name])) + "</div>";
+      h += '<div class="muted">⏱ ' + esc(untilTxt) + "</div>";
+      if (pk.also.length) h += '<div class="muted">' + esc(t("같이 보여요")) + ": " + pk.also.map((x) => esc(tOpt(x.name) + " · " + tOpt(N.where(x)))).join(" / ") + "</div>";
+      h += '<div class="muted">' + esc(moonLine) + "</div>";
+      h += '<div class="muted">' + esc(t("별 보기 점수")) + ": " + esc(sc.why.map((w) => tOpt(w)).join(" · ")) + "</div>";
+    }
+    if (mt) h += '<div class="pill">☄️ ' + esc(mt.days === 0 ? t("오늘 밤 {x} 극대", { x: tOpt(mt.name) }) : t("{x} 극대 {n}일 전", { x: tOpt(mt.name), n: mt.days })) + " · " + esc(t("시간당 약 {n}개", { n: mt.perHour })) + " · " + esc(tOpt(mt.best)) + "</div>";
+    h += '<details class="season"><summary>' + ss.emoji + " " + esc(t("이달의 별자리")) + ": " + esc(tOpt(ss.name)) + "</summary>" + ss.story.map((x) => "<div>" + esc(tOpt(x)) + "</div>").join("") + '<div class="muted">🔭 ' + esc(tOpt(ss.find)) + "</div></details>";
+    h += '<div class="muted">' + esc(t("폰 앱에서는 별 카드를 누르면 나침반으로 방향을 찾아 줘요.")) + "</div></article>";
+    return h;
+  }
+
   // ---------- 앱 안 상세 (기획서 12-01 용두사미 6곳) ----------
   let shownSongs = [], shownCourse = null, shownActs = [];
   async function regionCenter(name, sido) {
@@ -957,7 +994,11 @@
         (sk.moonSet ? "<dt>🌘 " + esc(t("달 지는 시각")) + "</dt><dd>" + esc(fmtTime.format(sk.moonSet)) + "</dd>" : "") +
         "</dl></article>";
 
-      // 밤하늘
+      // 밤하늘 — 해가 진 뒤(해 고도 -6° 아래)엔 '지금' 별 카드 (기획서 12-01), 낮엔 밤 9시 미리 보기
+      const N = window.ZNIGHT;
+      const darkNow = !!(N && window.Astronomy && N.isDark(now, l.lat, l.lng));
+      if (darkNow) h += starCardHtml(N, now, k, l, wx, air);
+      else {
       h += '<article class="card2" id="skyCard"><h2>' + esc(t("오늘 밤하늘")) + "<small>" + esc(t("밤 9시 기준")) + "</small></h2>";
       let moonUp = sk.moonAlt9 != null && sk.moonAlt9 > 0, illum = sk.illum;
       if (sk.moonAlt9 == null) {
@@ -975,7 +1016,9 @@
       if (sk.planets.length) {
         h += '<dl class="kv">' + sk.planets.map((p) => "<dt>✨ " + esc(t(p.name)) + "</dt><dd>" + esc(p.dir) + " · " + esc(t("높이 {n}°", { n: p.alt })) + "</dd>").join("") + "</dl>";
       } else if (window.Astronomy) h += '<div class="muted">' + esc(t("밤 9시에 맨눈으로 볼 만한 행성은 없어요.")) + "</div>";
+      if (N) { const mt = N.meteorNear(k); if (mt) h += '<div class="pill">☄️ ' + esc(mt.days === 0 ? t("오늘 밤 {x} 극대", { x: tOpt(mt.name) }) : t("{x} 극대 {n}일 전", { x: tOpt(mt.name), n: mt.days })) + "</div>"; }
       h += '<div class="muted">' + esc(t("도시 불빛에서 멀어질수록 별이 많이 보여요.")) + "</div></article>";
+      }
 
       // 지금 즐길 거리
       h += '<article class="card2"><h2>' + esc(t("지금 즐길 거리")) + "<small>" + esc(t("끝나 가는 것부터")) + "</small></h2>";
