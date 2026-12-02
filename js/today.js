@@ -692,7 +692,7 @@
       const moods = (s.tags || []).filter((x) => TAGW[x]).slice(0, 4).map((x) => t(TAGW[x]));
       if (moods.length) facts.push(["🎧", t("이럴 때 어울려요: {x}", { x: moods.join(", ") })]);
       if (!facts.length) facts.push(["🎧", t("지금 날씨와 시간에 맞춰 골랐어요")]);
-      D.open({ title: s.title, emoji: "🎵", sub: s.artist, facts, tour: false, weather: false, nearby: false, locate: false,
+      D.open({ title: s.title, emoji: "🎵", sub: s.artist, facts, tour: false, weather: false, nearby: false, locate: false, map: false,
         links: [{ label: "▶ " + t("유튜브에서 듣기"), href: youtube(s.artist + " " + s.title) }] });
       return;
     }
