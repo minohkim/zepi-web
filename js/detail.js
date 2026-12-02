@@ -163,7 +163,8 @@
       if (o.primary) { d._acts.push(() => o.primary.run(st.pos)); h += '<button type="button" class="btn primary" data-dact="' + (d._acts.length - 1) + '">' + esc(o.primary.label) + "</button>"; }
       for (const l of o.links || []) h += '<a class="btn" href="' + esc(l.href) + '" ' + ext + ">" + esc(l.label) + "</a>";
       if (st.pos) h += '<a class="btn" href="https://map.naver.com/p/directions/-/' + st.pos[1] + "," + st.pos[0] + "," + encodeURIComponent(o.title) + ',,/-/car" ' + ext + ">🚗 " + esc(t("길찾기")) + "</a>";
-      h += '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(o.query || o.title) + '" ' + ext + ">🗺️ " + esc(t("지도에서 보기")) + "</a></div></div>";
+      if (o.map !== false) h += '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(o.query || o.title) + '" ' + ext + ">🗺️ " + esc(t("지도에서 보기")) + "</a>";
+      h += "</div></div>";
       d.innerHTML = h;
     };
     draw();
