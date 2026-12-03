@@ -1,50 +1,50 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-03",
- "from": "2026-12-03",
- "to": "2026-12-09",
+ "updated": "2026-12-04",
+ "from": "2026-12-04",
+ "to": "2026-12-10",
  "trends": [
+  {
+   "emoji": "🍳",
+   "title": "호텔 후기 1위는 조식",
+   "line": "호텔스닷컴 후기에서 조식 언급이 수영장의 5배였어요",
+   "link": "https://www.hankyung.com/article/202612037533g",
+   "source": "한국경제 · 12/3"
+  },
+  {
+   "emoji": "🏂",
+   "title": "곤지암 스키 개장",
+   "line": "12월 중순 개장, 설원 옆 모닥불·야외 BBQ가 새로 생겨요",
+   "link": "https://biz.heraldcorp.com/article/10956401",
+   "source": "헤럴드경제 · 12/2"
+  },
+  {
+   "emoji": "🦀",
+   "title": "경북 겨울 전통시장",
+   "line": "울진 바지게시장 대게 등 전통시장 7곳을 추천했어요",
+   "link": "https://biz.heraldcorp.com/article/10957495",
+   "source": "헤럴드경제 · 12/3"
+  },
+  {
+   "emoji": "♨️",
+   "title": "경기 겨울 온천 5곳",
+   "line": "포천 신북온천·이천 설봉온천랜드 등 5곳을 꼽았어요",
+   "link": "https://supple.kr/news/cmx2u9u850yiikwp8ivi2iyc4",
+   "source": "연합뉴스 · 11/30"
+  },
+  {
+   "emoji": "🏮",
+   "title": "빛고을 겨울축제",
+   "line": "12/5·12·19 토요일 오후 4시, 무료 공연이 열려요",
+   "link": "https://www.namdonews.com/news/articleView.html?idxno=930717",
+   "source": "남도일보 · 11/29"
+  },
   {
    "emoji": "🎄",
    "title": "광복로 트리축제",
    "line": "12/4 점등 후 1/31까지 저녁마다 광복로가 무료로 빛나요",
    "link": "https://www.specialtimes.co.kr/news/articleView.html?idxno=492837",
    "source": "스페셜타임스 · 12/2"
-  },
-  {
-   "emoji": "🌳",
-   "title": "앞산 겨울정원",
-   "line": "대구 앞산빨래터공원이 2/9까지 71일간 불빛으로 물들어요",
-   "link": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2400507",
-   "source": "웹이코노미 · 12/2"
-  },
-  {
-   "emoji": "♨️",
-   "title": "유성온천 크리스마스",
-   "line": "12/4~6 유림공원에서 축제가 열리고 입장은 무료예요",
-   "link": "https://www.news-wa.com/article/travel/tour-korea/2026/12/01/20261201500085",
-   "source": "뉴스와 · 12/2"
-  },
-  {
-   "emoji": "🏖️",
-   "title": "제주 비치크리스마스",
-   "line": "12/7~16 함덕해수욕장, 17~24일 자구리공원에서 열려요",
-   "link": "https://www.ksw-news.com/news/articleView.html?idxno=3070823",
-   "source": "한국사회복지저널 · 12/2"
-  },
-  {
-   "emoji": "⛷️",
-   "title": "강원 스키 시즌",
-   "line": "용평·휘닉스가 11/22 문 열었고 곤지암은 12월에 열어요",
-   "link": "https://www.theonetv.kr/news/articleView.html?idxno=256206",
-   "source": "OBC더원방송 · 11/28"
-  },
-  {
-   "emoji": "✨",
-   "title": "양천 비체나라",
-   "line": "신정네거리 일대가 2/12까지 빛나요, 12/10 신월동도 점등해요",
-   "link": "https://biz.heraldcorp.com/article/10953151",
-   "source": "헤럴드경제 · 11/30"
   }
  ],
  "acts": [
@@ -73,20 +73,20 @@
    "indoor": false
   },
   {
-   "emoji": "🖼️",
-   "title": "겨울비 오는 날 전시 관람",
-   "why": "포근한 겨울비, 실내 전시가 좋아요",
+   "emoji": "🍳",
+   "title": "호캉스 조식 즐기기",
+   "why": "호텔 후기에 조식이 제일 많아요",
    "sido": "",
-   "q": "전시회 추천",
+   "q": "호캉스 조식",
    "indoor": true
   },
   {
-   "emoji": "🍲",
-   "title": "뜨끈한 국밥·칼국수",
-   "why": "쌀쌀한 저녁엔 국물이 당겨요",
+   "emoji": "🍠",
+   "title": "붕어빵·군고구마 간식",
+   "why": "길거리 겨울 간식이 제철이에요",
    "sido": "",
-   "q": "칼국수 맛집",
-   "indoor": true
+   "q": "붕어빵",
+   "indoor": false
   },
   {
    "emoji": "💡",
@@ -97,11 +97,11 @@
    "indoor": false
   },
   {
-   "emoji": "🌲",
-   "title": "겨울 숲 휴양림 하룻밤",
-   "why": "북적임 없이 숲에서 쉬어 가요",
+   "emoji": "🛒",
+   "title": "전통시장 겨울 장보기",
+   "why": "제철 먹거리가 가득한 때예요",
    "sido": "",
-   "q": "자연휴양림 겨울",
+   "q": "전통시장 먹거리",
    "indoor": false
   },
   {
@@ -113,11 +113,11 @@
    "indoor": true
   },
   {
-   "emoji": "✨",
-   "title": "신정네거리 겨울빛 산책",
-   "why": "양천 비체나라가 2/12까지 열려요",
+   "emoji": "🏯",
+   "title": "덕수궁 돌담길 겨울 산책",
+   "why": "잎 진 돌담길이 한적해요",
    "sido": "서울",
-   "q": "양천 비체나라",
+   "q": "덕수궁 돌담길",
    "indoor": false
   },
   {
@@ -129,11 +129,11 @@
    "indoor": false
   },
   {
-   "emoji": "🐟",
-   "title": "자갈치 시장 겨울 생선",
-   "why": "방어·대방어 제철이에요",
+   "emoji": "🌉",
+   "title": "광안리 겨울 바다 야경",
+   "why": "광안대교 불빛 보며 걸어요",
    "sido": "부산",
-   "q": "자갈치시장 방어",
+   "q": "광안리 야경",
    "indoor": false
   },
   {
@@ -145,17 +145,17 @@
    "indoor": false
   },
   {
-   "emoji": "🐚",
-   "title": "을왕리 조개구이",
-   "why": "겨울 바다 보며 뜨끈한 한 판",
+   "emoji": "🥟",
+   "title": "인천 차이나타운 먹거리",
+   "why": "추운 날 골목 따라 맛 탐방해요",
    "sido": "인천",
-   "q": "을왕리 조개구이",
-   "indoor": true
+   "q": "인천 차이나타운",
+   "indoor": false
   },
   {
    "emoji": "🏮",
    "title": "빛고을 겨울축제",
-   "why": "12/5 토요일 무료 공연이 열려요",
+   "why": "12/5 토 오후 4시 무료 공연이에요",
    "sido": "광주",
    "q": "빛고을 겨울축제",
    "indoor": false
@@ -163,17 +163,17 @@
   {
    "emoji": "♨️",
    "title": "유성온천 크리스마스 축제",
-   "why": "12/4~6 유림공원, 입장 무료예요",
+   "why": "12/6까지 유림공원, 입장 무료예요",
    "sido": "대전",
    "q": "유성온천 크리스마스 축제",
    "indoor": false
   },
   {
-   "emoji": "🎪",
-   "title": "울산대공원 크리스마스 마켓",
-   "why": "저녁마다 풍차 앞 마켓이 열려요",
+   "emoji": "🌅",
+   "title": "간절곶 겨울 일출",
+   "why": "찬 공기에 해돋이가 또렷해요",
    "sido": "울산",
-   "q": "울산 크리스마스 마켓",
+   "q": "간절곶 일출",
    "indoor": false
   },
   {
@@ -185,28 +185,20 @@
    "indoor": false
   },
   {
-   "emoji": "🌟",
-   "title": "안산 겨울 빛의 나라",
-   "why": "12/31까지 문화광장이 빛나요",
+   "emoji": "♨️",
+   "title": "포천 신북온천",
+   "why": "경기관광공사 겨울 추천 온천이에요",
    "sido": "경기",
-   "q": "안산 겨울 빛의 나라",
-   "indoor": false
-  },
-  {
-   "emoji": "⛷️",
-   "title": "평창 용평·휘닉스 스키",
-   "why": "11/22 개장해 슬로프가 열렸어요",
-   "sido": "강원",
-   "q": "용평 스키장",
-   "indoor": false
-  },
-  {
-   "emoji": "☕",
-   "title": "강릉 안목해변 커피거리",
-   "why": "겨울 바다 보며 따뜻한 커피 한 잔",
-   "sido": "강원",
-   "q": "안목해변 커피거리",
+   "q": "포천 신북온천",
    "indoor": true
+  },
+  {
+   "emoji": "🏂",
+   "title": "정선 하이원 스키",
+   "why": "11/24 개장해 슬로프가 열렸어요",
+   "sido": "강원",
+   "q": "하이원 스키장",
+   "indoor": false
   },
   {
    "emoji": "🏞️",
@@ -238,6 +230,14 @@
    "why": "찬바람 불 때 차지게 올라요",
    "sido": "전남",
    "q": "벌교 꼬막",
+   "indoor": false
+  },
+  {
+   "emoji": "🦀",
+   "title": "울진 바지게시장 대게",
+   "why": "겨울 대게 철, 시장 구경해요",
+   "sido": "경북",
+   "q": "울진 바지게시장",
    "indoor": false
   },
   {
