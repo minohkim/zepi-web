@@ -9,7 +9,7 @@
   const ACTS = AD ? AD.acts : DATA.acts;
   const COURSES = AD ? AD.courses.slice() : [];
   // 관광공사 여행코스(data/courses_tour.json, 12-08 코스 10배)를 뒤에 붙여요. 손 코스와 이름이 같으면 빼요
-  fetch("data/courses_tour.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+  for (const f of ["data/courses_tour.json", "data/courses_more.json"]) fetch(f).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !Array.isArray(j.courses)) return;
     const names = new Set(COURSES.map((c) => String(c.title).replace(/\s/g, "")));
     for (const c of j.courses) {
