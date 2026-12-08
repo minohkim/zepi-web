@@ -1,0 +1,85 @@
+name: 코스 더 만들기 (시군구 자동 + 두루누비)
+# 시군구마다 명소·문화·먹거리로 하루 코스 2~3개 + 두루누비 걷기·자전거길 → data/courses_more.json (매달 3일 + 손으로)
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'auto / durunubi / 비우면 둘 다'
+        required: false
+  schedule:
+    - cron: '27 18 2 * *' # 매달 3일 03:27 KST
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: 만들기
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.parse, pathlib
+          URL = "https://xkhfannbztgvarxqhzno.supabase.co/functions/v1/tour-courses"
+          only = os.environ.get("ONLY") or ""
+          def call(q):
+              for a in range(3):
+                  try:
+                      with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=140) as r:
+                          return json.loads(r.read().decode())
+                  except Exception as e:
+                      print("다시", q, e); time.sleep(5)
+              return {}
+          SIDO = {"서울특별시":"서울","부산광역시":"부산","대구광역시":"대구","인천광역시":"인천","광주광역시":"광주","대전광역시":"대전",
+                  "울산광역시":"울산","세종특별자치시":"세종","경기도":"경기","강원특별자치도":"강원","강원도":"강원","충청북도":"충북",
+                  "충청남도":"충남","전북특별자치도":"전북","전라북도":"전북","전라남도":"전남","경상북도":"경북","경상남도":"경남","제주특별자치도":"제주"}
+          old = json.loads(pathlib.Path("data/courses_more.json").read_text()).get("courses", [])
+          auto, duru = [c for c in old if c["id"].startswith("auto_")], [c for c in old if c["id"].startswith("duru_")]
+          if only in ("", "auto"):
+              regs = json.loads(pathlib.Path("sigungu.json").read_text())
+              got = []
+              for i, r in enumerate(regs):
+                  ring = r["p"][0][0] if r["p"] and r["p"][0] else []
+                  if len(ring) < 6: continue
+                  lng = sum(ring[0::2]) / (len(ring)//2); lat = sum(ring[1::2]) / (len(ring)//2)
+                  sido = SIDO.get(r["s"], r["s"][:2]); n = r["n"]
+                  short = n[:-1] if len(n) > 2 and n[-1] in "시군" else n
+                  j = call({"mode": "auto", "lat": f"{lat:.5f}", "lng": f"{lng:.5f}", "area": f"{sido} {short}"})
+                  for c in j.get("courses", []):
+                      c["id"] = f'auto_{r["c"]}_{c["id"].rsplit("_",1)[-1]}'
+                      if sido == "제주": c["tags"].append("fly")
+                      got.append(c)
+                  if i % 20 == 0: print(f"시군구 {i}/{len(regs)} · 코스 {len(got)}", flush=True)
+                  time.sleep(0.3)
+              if len(got) >= max(100, len(auto) * 0.8): auto = got
+              else: print("자동 코스가 너무 적어 예전 것 유지", len(got))
+          if only in ("", "durunubi"):
+              got, page, total = [], 1, None
+              while True:
+                  j = call({"mode": "durunubi", "page": page, "rows": 20})
+                  if j.get("error"): print("두루누비 오류:", j["error"][:300]); break
+                  total = j.get("total") or 0
+                  got += j.get("courses", [])
+                  print(f"두루누비 page {page}: 누적 {len(got)} / 전체 {total}", flush=True)
+                  if page * 20 >= total or page > 150: break
+                  page += 1; time.sleep(1)
+              if len(got) >= max(50, len(duru) * 0.8): duru = got
+              else: print("두루누비가 너무 적어 예전 것 유지", len(got))
+          allc, seen = [], set()
+          for c in auto + duru:
+              if c["id"] in seen: continue
+              seen.add(c["id"]); allc.append(c)
+          pathlib.Path("data/courses_more.json").write_text(json.dumps({"version": 1, "updated": time.strftime("%Y-%m-%d"),
+              "note": "시군구 자동 코스(관광공사 명소·문화·먹거리) + 두루누비 걷기·자전거길", "courses": allc}, ensure_ascii=False, separators=(",", ":")))
+          print("저장: 자동", len(auto), "· 두루누비", len(duru))
+          PY
+      - name: 올리기
+        run: |
+          git config user.name "baramsori-bot"
+          git config user.email "bot@baramsori.kr"
+          git add data/courses_more.json
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git commit -m "코스 더 만들기 갱신"
+          git push origin HEAD:main
