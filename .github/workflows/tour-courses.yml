@@ -41,22 +41,44 @@ jobs:
               seen.add(c["id"]); uniq.append(c)
           if len(uniq) < 200:
               raise SystemExit(f"너무 적어요: {len(uniq)}")
+          # 지역: 관광공사 새 목록엔 지역 코드가 비어 있어서, 좌표로 시군구 경계(sigungu.json)를 찾아 '강원 인제'처럼 붙여요
+          SIDO = {"서울특별시":"서울","부산광역시":"부산","대구광역시":"대구","인천광역시":"인천","광주광역시":"광주","대전광역시":"대전",
+                  "울산광역시":"울산","세종특별자치시":"세종","경기도":"경기","강원특별자치도":"강원","강원도":"강원","충청북도":"충북",
+                  "충청남도":"충남","전북특별자치도":"전북","전라북도":"전북","전라남도":"전남","경상북도":"경북","경상남도":"경남","제주특별자치도":"제주"}
+          regs = json.loads(pathlib.Path("sigungu.json").read_text())
+          def inside(x, y, ring):
+              c, n = False, len(ring) // 2
+              for i in range(n):
+                  x1, y1 = ring[2*i], ring[2*i+1]; x2, y2 = ring[2*((i+1)%n)], ring[2*((i+1)%n)+1]
+                  if (y1 > y) != (y2 > y) and x < (x2-x1)*(y-y1)/((y2-y1) or 1e-12) + x1: c = not c
+              return c
+          def where(lat, lng):
+              for r in regs:
+                  for poly in r["p"]:
+                      if poly and inside(lng, lat, poly[0]): return r
+              return None
+          for c in uniq:
+              r = where(c["lat"], c["lng"])
+              if r:
+                  sido = SIDO.get(r["s"], r["s"][:2]); sgg = r["n"]
+                  short = sgg[:-1] if len(sgg) > 2 and sgg[-1] in "시군" else sgg
+                  c["area"] = f"{sido} {short}"
+                  for st in c["stops"]: st["q"] = f'{st["name"]} {sido} {short}'
+              for i, st in enumerate(c["stops"]):
+                  if c.get("days", 1) == 1 and st["time"] == "점심": st["time"] = f"{10 + (i*90)//60:02d}:{(i*90)%60:02d}"
+          print("지역 붙임", sum(1 for c in uniq if c["area"]), "/", len(uniq))
           p = pathlib.Path("data/courses_tour.json")
           p.write_text(json.dumps({"version": 1, "updated": time.strftime("%Y-%m-%d"),
               "note": "한국관광공사 TourAPI 여행코스(공공누리) — 바람소리 코스 모양으로 바꾼 것. 손으로 쓴 코스는 courses.json",
               "courses": uniq}, ensure_ascii=False, separators=(",", ":")))
           print("저장", len(uniq), "코스", p.stat().st_size // 1024, "KB")
           PY
-      - name: PR 올리기
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: 올리기
+        # 데이터 파일 하나라 main 에 바로 (Actions 는 이 저장소에서 PR을 못 만들어요)
         run: |
           git config user.name "baramsori-bot"
           git config user.email "bot@baramsori.kr"
-          b="data/tour-courses-$(date +%Y%m%d%H%M)"
-          git checkout -b "$b"
           git add data/courses_tour.json
           git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
-          git commit -m "관광공사 여행코스 갱신"
-          git push -u origin "$b"
-          gh pr create --title "관광공사 여행코스 갱신" --body "자동: tour-courses 작업" --base main --head "$b"
+          git commit -m "관광공사 여행코스 갱신 ($(python3 -c "import json;print(len(json.load(open('data/courses_tour.json'))['courses']))")개)"
+          git push origin HEAD:main
