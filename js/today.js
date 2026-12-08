@@ -7,7 +7,16 @@
   const AD = window.ZAPPDATA || null;
   const SONGS = AD ? AD.songs : DATA.songs.map((s) => ({ ...s, tags: s.moment ? [s.moment] : [] }));
   const ACTS = AD ? AD.acts : DATA.acts;
-  const COURSES = AD ? AD.courses : [];
+  const COURSES = AD ? AD.courses.slice() : [];
+  // 관광공사 여행코스(data/courses_tour.json, 12-08 코스 10배)를 뒤에 붙여요. 손 코스와 이름이 같으면 빼요
+  fetch("data/courses_tour.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !Array.isArray(j.courses)) return;
+    const names = new Set(COURSES.map((c) => String(c.title).replace(/\s/g, "")));
+    for (const c of j.courses) {
+      if (!c || !c.title || names.has(String(c.title).replace(/\s/g, ""))) continue;
+      COURSES.push({ months: [], peak: [], tags: [], pop: 1, days: 1, eat: "", story: "", line: "", ...c });
+    }
+  }).catch(() => {});
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const locale = { ko: "ko-KR", en: "en-US", zh: "zh-CN", ja: "ja-JP" }[Z.lang] || "ko-KR";

@@ -1,0 +1,62 @@
+name: 관광공사 여행코스 받기
+# 관광공사 '여행코스'를 바람소리 코스 모양으로 받아 data/courses_tour.json 으로 PR을 올려요 (매달 1일 + 손으로)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 1 * *' # 매달 2일 03:17 KST
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 코스 받기
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, pathlib
+          URL = "https://xkhfannbztgvarxqhzno.supabase.co/functions/v1/tour-courses"
+          out, page, total = [], 1, None
+          while True:
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(f"{URL}?page={page}&rows=30", timeout=140) as r:
+                          j = json.loads(r.read().decode())
+                      break
+                  except Exception as e:
+                      print("다시", page, e); time.sleep(5); j = None
+              if not j or "courses" not in j:
+                  print("멈춤", page, j); break
+              total = j.get("total") or total
+              out += j["courses"]
+              print(f"page {page}: +{len(j['courses'])} (누적 {len(out)} / 전체 {total})", flush=True)
+              if page * 30 >= (total or 0) or page > 200: break
+              page += 1
+              time.sleep(1)
+          seen, uniq = set(), []
+          for c in out:
+              if c["id"] in seen: continue
+              seen.add(c["id"]); uniq.append(c)
+          if len(uniq) < 200:
+              raise SystemExit(f"너무 적어요: {len(uniq)}")
+          p = pathlib.Path("data/courses_tour.json")
+          p.write_text(json.dumps({"version": 1, "updated": time.strftime("%Y-%m-%d"),
+              "note": "한국관광공사 TourAPI 여행코스(공공누리) — 바람소리 코스 모양으로 바꾼 것. 손으로 쓴 코스는 courses.json",
+              "courses": uniq}, ensure_ascii=False, separators=(",", ":")))
+          print("저장", len(uniq), "코스", p.stat().st_size // 1024, "KB")
+          PY
+      - name: PR 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "baramsori-bot"
+          git config user.email "bot@baramsori.kr"
+          b="data/tour-courses-$(date +%Y%m%d%H%M)"
+          git checkout -b "$b"
+          git add data/courses_tour.json
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git commit -m "관광공사 여행코스 갱신"
+          git push -u origin "$b"
+          gh pr create --title "관광공사 여행코스 갱신" --body "자동: tour-courses 작업" --base main --head "$b"
