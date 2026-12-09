@@ -1,53 +1,61 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-09",
- "from": "2026-12-09",
- "to": "2026-12-15",
+ "updated": "2026-12-10",
+ "from": "2026-12-10",
+ "to": "2026-12-16",
  "trends": [
   {
-   "emoji": "🏖️",
-   "title": "관광지 500 발표",
-   "line": "광안리해수욕장이 2년 연속 종합 1위에 올랐어요",
-   "link": "https://www.hotelrestaurant.co.kr/news/articleView.html?idxno=22619",
-   "source": "호텔앤레스토랑 · 12/2"
+   "emoji": "🏮",
+   "title": "서울빛초롱축제",
+   "line": "12/11부터 52일, 역대 가장 길게 청계천을 밝혀요",
+   "link": "https://www.fnnews.com/news/202612061659344397",
+   "source": "파이낸셜뉴스 · 12/6"
   },
   {
-   "emoji": "🪁",
-   "title": "한강페스티벌 겨울",
-   "line": "12/19~27 9일간 연날리기·눈썰매·마켓이 열려요",
-   "link": "https://www.devtimes.co.kr/news/579881",
-   "source": "청년개발자신문 · 12/8"
+   "emoji": "🛷",
+   "title": "한강 눈썰매장",
+   "line": "12/18 개장 예정인데 포근한 날씨가 변수예요",
+   "link": "https://www.hankyung.com/article/2026120748771",
+   "source": "한국경제 · 12/7"
+  },
+  {
+   "emoji": "⛷️",
+   "title": "스키장 개장 늦어져",
+   "line": "지산은 개장일 미정, 엘리시안 강촌은 이달 말 목표예요",
+   "link": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612060013",
+   "source": "한국경제TV · 12/6"
+  },
+  {
+   "emoji": "🚆",
+   "title": "고창 반값 기차",
+   "line": "12·19일 시티투어와 함께 왕복 운임을 50% 할인해요",
+   "link": "https://www.news1.kr/local/jeonbuk/6378525",
+   "source": "뉴스1 · 12/7"
   },
   {
    "emoji": "🎄",
-   "title": "제주 비치크리스마스",
-   "line": "12/7~16 함덕, 17~24일은 서귀포 자구리에서 열려요",
-   "link": "https://www.newsnjeju.com/news/articleView.html?idxno=306028",
-   "source": "뉴스N제주 · 12/3"
+   "title": "제천 성탄 기차여행",
+   "line": "12/25~26 겨울왕국 페스티벌 가는 6개 코스가 나왔어요",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3770166",
+   "source": "국제뉴스 · 12/2"
   },
   {
-   "emoji": "🎆",
-   "title": "광주 겨울 빛축제",
-   "line": "ACC 윈터페스타가 12/18~27 아시아문화광장에서 열려요",
-   "link": "https://www.fnnews.com/news/202612081013035143",
-   "source": "파이낸셜뉴스 · 12/8"
-  },
-  {
-   "emoji": "🧊",
-   "title": "포근한 겨울",
-   "line": "평창송어축제가 개막 연기를 검토, 11일에 논의해요",
-   "link": "https://news.jkn.co.kr/post/1151897",
-   "source": "재경일보 · 12/8"
-  },
-  {
-   "emoji": "🎬",
-   "title": "완주 농한기영화제",
-   "line": "12/9~12 주민이 고른 영화 7편을 상영해요",
-   "link": "https://www.khan.co.kr/article/202612011349001/",
-   "source": "경향신문 · 12/1"
+   "emoji": "🎺",
+   "title": "빛고을 겨울축제",
+   "line": "12/12·19 오후 4시 광장 공연, 예약 없이 무료예요",
+   "link": "https://www.ddnnews.kr/news/articleView.html?idxno=25784",
+   "source": "대동N뉴스 · 12/4"
   }
  ],
  "acts": [
+  {
+   "emoji": "🌠",
+   "title": "쌍둥이자리 유성우 보기",
+   "why": "14일 전후 밤하늘에 별똥별이 많아요",
+   "sido": "",
+   "q": "쌍둥이자리 유성우",
+   "indoor": false
+  },
   {
    "emoji": "♨️",
    "title": "온천·찜질방에서 몸 녹이기",
@@ -65,36 +73,12 @@
    "indoor": true
   },
   {
-   "emoji": "🏂",
-   "title": "스키장 시즌 첫 슬로프",
-   "why": "강원 스키장들이 문을 열었어요",
-   "sido": "",
-   "q": "스키장 개장",
-   "indoor": false
-  },
-  {
    "emoji": "🩰",
    "title": "호두까기인형 발레 보기",
    "why": "연말마다 무대에 오르는 공연이에요",
    "sido": "",
    "q": "호두까기인형 발레",
    "indoor": true
-  },
-  {
-   "emoji": "🛷",
-   "title": "눈썰매장 가족 나들이",
-   "why": "겨울 눈썰매장이 하나둘 열려요",
-   "sido": "",
-   "q": "눈썰매장 개장",
-   "indoor": false
-  },
-  {
-   "emoji": "⛸️",
-   "title": "야외 스케이트장 타기",
-   "why": "겨울 스케이트장이 문을 열어요",
-   "sido": "",
-   "q": "야외 스케이트장",
-   "indoor": false
   },
   {
    "emoji": "🎄",
@@ -105,35 +89,51 @@
    "indoor": false
   },
   {
-   "emoji": "🌠",
-   "title": "쌍둥이자리 유성우 보기",
-   "why": "12월 중순 밤하늘에 별똥별이 쏟아져요",
+   "emoji": "🐟",
+   "title": "대방어 제철 맛보기",
+   "why": "기름이 오른 겨울 대방어 철이에요",
    "sido": "",
-   "q": "쌍둥이자리 유성우",
+   "q": "대방어 제철",
    "indoor": false
   },
   {
-   "emoji": "❄️",
-   "title": "서울윈터페스티벌",
-   "why": "12/11 시작, 12/12 광화문 개막식",
+   "emoji": "🦢",
+   "title": "겨울 철새 탐조",
+   "why": "철새가 강과 습지로 날아왔어요",
+   "sido": "",
+   "q": "겨울철새 탐조",
+   "indoor": false
+  },
+  {
+   "emoji": "🚆",
+   "title": "반값 기차여행 떠나기",
+   "why": "12월부터 반값 여행 지역이 늘었어요",
+   "sido": "",
+   "q": "코레일 반값 여행",
+   "indoor": false
+  },
+  {
+   "emoji": "🏮",
+   "title": "청계천 서울빛초롱축제",
+   "why": "12/11부터 청계천이 불빛으로 물들어요",
    "sido": "서울",
-   "q": "서울윈터페스티벌",
+   "q": "서울빛초롱축제",
    "indoor": false
   },
   {
-   "emoji": "🌃",
-   "title": "DDP 서울라이트",
-   "why": "12/11부터 DDP 외벽이 빛나요",
+   "emoji": "🎅",
+   "title": "광화문마켓 산타마을",
+   "why": "12/11~1/10 15m 트리가 서요",
    "sido": "서울",
-   "q": "서울라이트 DDP",
+   "q": "광화문마켓",
    "indoor": false
   },
   {
-   "emoji": "🌊",
-   "title": "광안리 겨울 야경",
-   "why": "관광지 500 2년 연속 1위예요",
+   "emoji": "🌲",
+   "title": "광복로 겨울빛 트리축제",
+   "why": "1/31까지 광복로에 트리가 빛나요",
    "sido": "부산",
-   "q": "광안리 야경",
+   "q": "광복로 겨울빛 트리축제",
    "indoor": false
   },
   {
@@ -145,19 +145,19 @@
    "indoor": false
   },
   {
-   "emoji": "🎡",
-   "title": "월미도 겨울 바다 산책",
-   "why": "바다 보며 겨울 바람 쐬기 좋아요",
+   "emoji": "🌇",
+   "title": "강화 동막해변 노을",
+   "why": "겨울 갯벌 위로 노을이 져요",
    "sido": "인천",
-   "q": "월미도",
+   "q": "동막해변",
    "indoor": false
   },
   {
-   "emoji": "🎅",
-   "title": "양림동 크리스마스 축제",
-   "why": "1/15까지 양림동이 성탄 분위기예요",
+   "emoji": "🎺",
+   "title": "빛고을 겨울축제 공연",
+   "why": "12/12 오후 4시 광장 무대, 무료예요",
    "sido": "광주",
-   "q": "양림동 크리스마스",
+   "q": "빛고을 겨울축제",
    "indoor": false
   },
   {
@@ -169,36 +169,36 @@
    "indoor": false
   },
   {
-   "emoji": "🌅",
-   "title": "간절곶 겨울 바다",
-   "why": "새해 전 해돋이 명소를 미리 가요",
+   "emoji": "🎁",
+   "title": "울산대공원 성탄 마켓",
+   "why": "풍차 앞 저녁 6~10시 마켓이에요",
    "sido": "울산",
-   "q": "간절곶",
+   "q": "울산 크리스마스 마켓",
    "indoor": false
   },
   {
-   "emoji": "📚",
-   "title": "국립세종도서관 나들이",
-   "why": "추운 날 책 보며 쉬어 가요",
+   "emoji": "🚶",
+   "title": "세종호수공원 산책",
+   "why": "포근한 날 호수 둘레를 걸어요",
    "sido": "세종",
-   "q": "국립세종도서관",
-   "indoor": true
+   "q": "세종호수공원",
+   "indoor": false
+  },
+  {
+   "emoji": "🌈",
+   "title": "아침고요 오색별빛정원전",
+   "why": "3/14까지 정원이 불빛으로 물들어요",
+   "sido": "경기",
+   "q": "오색별빛정원전",
+   "indoor": false
   },
   {
    "emoji": "🦇",
    "title": "광명동굴 실내 나들이",
-   "why": "추위 피해 동굴 속을 걸어요",
+   "why": "추위·비 피해 동굴 속을 걸어요",
    "sido": "경기",
    "q": "광명동굴",
    "indoor": true
-  },
-  {
-   "emoji": "🎠",
-   "title": "안산 겨울 빛의 나라",
-   "why": "안산문화광장에 회전목마·불빛이 있어요",
-   "sido": "경기",
-   "q": "안산 겨울 빛의 나라",
-   "indoor": false
   },
   {
    "emoji": "🌉",
@@ -225,17 +225,17 @@
    "indoor": false
   },
   {
-   "emoji": "🚡",
-   "title": "덕유산 곤돌라 상고대",
-   "why": "향적봉 눈꽃·상고대를 만나요",
+   "emoji": "🚌",
+   "title": "고창 반값 기차 시티투어",
+   "why": "12·19일 기차 연계 투어가 달려요",
    "sido": "전북",
-   "q": "덕유산 곤돌라",
+   "q": "고창 시티투어",
    "indoor": false
   },
   {
    "emoji": "🎬",
    "title": "완주 농한기영화제",
-   "why": "12/9~12 주민이 고른 영화 7편",
+   "why": "12/12까지 주민이 고른 영화 7편",
    "sido": "전북",
    "q": "완주 농한기영화제",
    "indoor": true
@@ -257,11 +257,11 @@
    "indoor": false
   },
   {
-   "emoji": "🦪",
-   "title": "통영 굴",
-   "why": "굴 제철, 굴밥·굴전 한 상",
+   "emoji": "❄️",
+   "title": "창원 창동 눈꽃축제",
+   "why": "금·토·일 저녁 거리에 눈꽃이 날려요",
    "sido": "경남",
-   "q": "통영 굴",
+   "q": "창동 눈꽃축제",
    "indoor": false
   },
   {
