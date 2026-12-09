@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="바람돌이와 소리송이: 낚시"><rect width="300" height="220" fill="#DCE6EC"/><rect x="0" y="120" width="300" height="100" fill="#8FB9C9"/><rect x="10" y="96" width="96" height="26" fill="#C9CCCB"/><rect x="72" y="58" width="14" height="40" fill="#D8433A"/><rect x="68" y="52" width="22" height="8" fill="#D8433A"/><rect x="74" y="44" width="10" height="9" fill="#D8433A"/><path d="M160 110h140" stroke="#7E8A86" stroke-width="10"/><path d="M0 196q40-14 90-6t110 0t100-6V220H0z" fill="#B9B4AA"/><path d="M226 92L280 30" stroke="#2A2A2A" stroke-width="4" stroke-linecap="round"/><path d="M280 30Q290 80 282 140" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M282 140c12 0 18 10 12 20c-6 8-20 6-22-4c-1-8 3-16 10-16z" fill="#7A6A4C"/><path d="M276 158l-4 10 8-4z" fill="#7A6A4C"/><g transform="translate(160 62) scale(0.58) translate(-306 -116)"><path d="M408 298L454 276L450 292ZM410 305L460 300L450 314ZM408 312L450 324L438 330Z" fill="#0E8465"/>
+<path d="M370 148C318 148 306 192 310 242Q340 252 370 248Q400 252 430 242C434 192 422 148 370 148Z" fill="#2B2523"/>
+<ellipse cx="370" cy="296" rx="50" ry="44" fill="#2E2E33"/><path d="M344 254q26 14 52 0l-4 12q-22 10-44 0z" fill="#CBBBAA"/>
+<path d="M326 266C298 270 286 300 298 326C318 320 332 302 334 280Z" fill="#1F1F23"/>
+<path d="M414 268C440 266 456 244 454 216C434 222 418 242 410 262Z" fill="#1F1F23"/>
+<path d="M358 334v12M382 334v12M349 351l9-5 9 5M358 346v6M373 351l9-5 9 5M382 346v6" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356 150V132M370 146V116M384 150V134" stroke="#0E8465" stroke-width="10" stroke-linecap="round"/>
+<circle cx="370" cy="208" r="50" fill="#F2CB6A"/>
+<path d="M369 152C334 152 318 178 318 214L321 240C324 212 334 182 367 166Z" fill="#2B2523"/>
+<path d="M371 152C406 152 422 178 422 214L419 240C416 212 406 182 373 166Z" fill="#2B2523"/>
+<path d="M345 207q7-10 14 0M381 207q7-10 14 0" fill="none" stroke="#2A2A2A" stroke-width="3.5" stroke-linecap="round"/><path d="M357 219L371 210L385 219Z" fill="#D9772B"/><path d="M357 224Q371 244 385 224Z" fill="#D9772B"/><path d="M361 225Q371 234 381 225Z" fill="#FFFFFF"/>
+<circle cx="338" cy="222" r="8" fill="#E9A08A" fill-opacity=".55"/><circle cx="402" cy="222" r="8" fill="#E9A08A" fill-opacity=".55"/></g></svg>
