@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="바람돌이와 소리송이: 운동"><rect width="300" height="220" fill="#EEF3EA"/><rect x="0" y="196" width="300" height="24" fill="#DCE7D3"/><circle cx="90" cy="176" r="22" fill="none" stroke="#2A2A2A" stroke-width="5"/><circle cx="190" cy="176" r="22" fill="none" stroke="#2A2A2A" stroke-width="5"/><path d="M90 176L124 136H170L190 176M124 136L140 176H190M168 124l6 12" fill="none" stroke="#0E8465" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(92 56) scale(0.44) translate(-80 -116)"><g transform="translate(80 116) scale(1.07) translate(-20 -40)"><path d="M150 222C204 224 222 168 200 144C182 126 158 138 164 156C170 170 188 164 186 152" fill="none" stroke="#B98A63" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="110" cy="208" rx="52" ry="42" fill="#B98A63"/><ellipse cx="110" cy="218" rx="30" ry="24" fill="#F1E6D6"/>
+<ellipse cx="86" cy="248" rx="14" ry="6" fill="#B98A63"/><ellipse cx="134" cy="248" rx="14" ry="6" fill="#B98A63"/>
+<circle cx="62" cy="74" r="15" fill="#C99A70"/><circle cx="62" cy="74" r="7" fill="#E9C7AE"/><circle cx="158" cy="74" r="15" fill="#C99A70"/><circle cx="158" cy="74" r="7" fill="#E9C7AE"/>
+<path d="M110 58C150 58 174 88 173 120C172 154 144 178 110 178C76 178 48 154 47 120C46 88 70 58 110 58Z" fill="#C99A70"/>
+<ellipse cx="110" cy="144" rx="36" ry="24" fill="#F1E6D6"/>
+<path d="M98 64q-4 18 8 26q-2-14 10-24q-2 14 10 22q-4-16-6-26z" fill="#33271F"/>
+<path d="M80 121q8-9 16 0M124 121q8-9 16 0" fill="none" stroke="#2A2A2A" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="110" cy="134" rx="5" ry="3.6" fill="#2A2A2A"/><path d="M102 143q8 11 16 0z" fill="#2A2A2A"/>
+<circle cx="64" cy="138" r="8" fill="#E9A08A" fill-opacity=".45"/><circle cx="156" cy="138" r="8" fill="#E9A08A" fill-opacity=".45"/>
+<g fill="none" stroke="#6E7379" stroke-width="2.6"><circle cx="88" cy="119" r="15"/><circle cx="132" cy="119" r="15"/><path d="M103 118q7-5 14 0M73 116l-14-3M147 116l14-3"/></g>
+<path d="M62 168Q110 184 158 168L160 182Q110 200 60 182Z" fill="#0E8465"/></g></g><g transform="translate(226 118) scale(0.34) translate(-306 -116)"><path d="M408 298L454 276L450 292ZM410 305L460 300L450 314ZM408 312L450 324L438 330Z" fill="#0E8465"/>
+<path d="M370 148C318 148 306 192 310 242Q340 252 370 248Q400 252 430 242C434 192 422 148 370 148Z" fill="#2B2523"/>
+<ellipse cx="370" cy="296" rx="50" ry="44" fill="#E5B547"/><ellipse cx="370" cy="306" rx="30" ry="24" fill="#F6E7C1"/>
+<path d="M326 266C298 270 286 300 298 326C318 320 332 302 334 280Z" fill="#D9A33A"/>
+<path d="M414 268C440 266 456 244 454 216C434 222 418 242 410 262Z" fill="#D9A33A"/>
+<path d="M358 334v12M382 334v12M349 351l9-5 9 5M358 346v6M373 351l9-5 9 5M382 346v6" fill="none" stroke="#D9772B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356 150V132M370 146V116M384 150V134" stroke="#0E8465" stroke-width="10" stroke-linecap="round"/>
+<circle cx="370" cy="208" r="50" fill="#F2CB6A"/>
+<path d="M369 152C334 152 318 178 318 214L321 240C324 212 334 182 367 166Z" fill="#2B2523"/>
+<path d="M371 152C406 152 422 178 422 214L419 240C416 212 406 182 373 166Z" fill="#2B2523"/>
+<path d="M345 207q7-10 14 0M381 207q7-10 14 0" fill="none" stroke="#2A2A2A" stroke-width="3.5" stroke-linecap="round"/><path d="M357 219L371 210L385 219Z" fill="#D9772B"/><path d="M357 224Q371 244 385 224Z" fill="#D9772B"/><path d="M361 225Q371 234 381 225Z" fill="#FFFFFF"/>
+<circle cx="338" cy="222" r="8" fill="#E9A08A" fill-opacity=".55"/><circle cx="402" cy="222" r="8" fill="#E9A08A" fill-opacity=".55"/></g></svg>

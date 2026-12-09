@@ -138,6 +138,7 @@ nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: 
 .memo { font-size: 13px; color: var(--ink); margin-top: 3px; }
 .empty { padding: 28px 16px; text-align: center; color: var(--muted); }
 .empty::before { content: ""; display: block; width: 60px; height: 82px; margin: 0 auto 10px; background: url(img/buddies/sorisongi-sleepy.svg) center / contain no-repeat; }
+.scene { display: block; width: min(260px, 72%); height: auto; margin: 0 auto 14px; border-radius: 16px; }
 
 .conq { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 860px) { .conq { grid-template-columns: minmax(0, 1fr); } }
@@ -540,30 +541,37 @@ body { margin: 0; }
       <section class="stats" id="stats" aria-label="요약" hidden></section>
 
       <section id="view-today" role="tabpanel" aria-labelledby="tab-today">
+        <img class="scene" src="img/buddies/scenes/today.svg" alt="" width="300" height="220">
         <div id="todayRoot"><div class="loading">준비하는 중이에요…</div></div>
       </section>
 
       <section id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+        <img class="scene" src="img/buddies/scenes/travel.svg" alt="" width="300" height="220">
         <div id="planRoot"><div class="loading">준비하는 중이에요…</div></div>
       </section>
 
       <section id="view-farm" role="tabpanel" aria-labelledby="tab-farm" hidden>
+        <img class="scene" src="img/buddies/scenes/farm.svg" alt="" width="300" height="220">
         <div id="farmRoot" style="display:flex;flex-direction:column;gap:16px"><div class="loading">준비하는 중이에요…</div></div>
       </section>
 
       <section id="view-trips" role="tabpanel" aria-labelledby="tab-trips" hidden>
+        <img class="scene" src="img/buddies/scenes/camping.svg" alt="" width="300" height="220">
         <div id="tripsRoot" style="display:flex;flex-direction:column;gap:12px"></div>
       </section>
 
       <section id="view-badges" role="tabpanel" aria-labelledby="tab-badges" hidden>
+        <img class="scene" src="img/buddies/scenes/mountain.svg" alt="" width="300" height="220">
         <div id="badgesRoot" style="display:flex;flex-direction:column;gap:16px"></div>
       </section>
 
       <section id="view-sea" role="tabpanel" aria-labelledby="tab-sea" hidden>
+        <img class="scene" src="img/buddies/scenes/fishing.svg" alt="" width="300" height="220">
         <div id="seaRoot"><div class="loading">준비하는 중이에요…</div></div>
       </section>
 
       <section id="view-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+        <img class="scene" src="img/buddies/scenes/timeline.svg" alt="" width="300" height="220">
         <div class="day">
           <div class="mapbox" id="dayMap" aria-label="그날의 이동 지도"></div>
           <div class="side">
@@ -584,6 +592,7 @@ body { margin: 0; }
       </section>
 
       <section id="view-conquest" role="tabpanel" aria-labelledby="tab-conquest" hidden>
+        <img class="scene" src="img/buddies/scenes/conquest.svg" alt="" width="300" height="220">
         <div class="conq">
           <div class="mapbox" id="conqMap" aria-label="시군구 정복 지도"></div>
           <div class="panel">
