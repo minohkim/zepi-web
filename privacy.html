@@ -43,7 +43,7 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <nav><a href="./?home">← 바람소리</a><a href="terms.html">이용약관</a><a href="terms.html#lbs">위치기반서비스 이용약관</a><a href="#en">English</a><a href="#" data-feedback>문의하기</a></nav>
 
 <h1>바람소리 개인정보처리방침</h1>
-<p class="muted">시행일: 2026년 11월 26일 (이전: 2026년 11월 21일) · 문의: <span>baramsori.kr@gmail.com</span></p>
+<p class="muted">시행일: 2026년 12월 16일 (이전: 2026년 11월 26일) · 문의: <span>baramsori.kr@gmail.com</span></p>
 
 <p>바람소리(이하 "서비스")는 하루 동안 다닌 길과 머문 곳을 기록하는 여행 앱과 그 웹사이트(https://baramsori.kr/)입니다. 위치 기록은 민감한 정보라서, <b>다닌 길·머문 곳 같은 위치 기록은 폰에만 저장하고 바람소리 서버로 보내지 않습니다.</b> 폰을 바꾸거나 컴퓨터에서 보려면 사용자가 직접 만든 백업 파일로만 옮깁니다.</p>
 
@@ -57,6 +57,9 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <tr><td>문의 내용과 답장 받을 이메일(선택)</td><td>문의하기를 보낼 때</td><td>Supabase</td></tr>
 <tr><td>오류 정보 (페이지 주소, 브라우저 종류, 언어, 오류 내용)</td><td>웹에서 오류가 났을 때 자동으로 (한 화면에 5건까지, 로그인 정보는 가림)</td><td>Supabase</td></tr>
 <tr><td>베타 신청 정보 (이메일, 기기 종류, 이름·별명(선택), 알게 된 경로(선택))</td><td>베타 신청 페이지에서 신청할 때</td><td>Supabase, Firebase App Distribution(초대 메일 발송)</td></tr>
+<tr><td>움직임 종류 (걷기·차 타기·가만히 있음)</td><td>기록을 켜 두었을 때, 활동 인식 권한을 허용했을 때</td><td>저장하지 않음. 폰 안에서 기록 간격을 고르는 데에만 씀</td></tr>
+<tr><td>기능별 하루 사용 횟수 (계정, 날짜, 기능 이름, 횟수)</td><td>로그인하고 날씨·검색·길찾기·도우미 같은 서버 기능을 쓸 때</td><td>Supabase. 하루 사용 한도를 지키는 데에만 씀</td></tr>
+<tr><td>설치 안내 링크를 누른 횟수 (링크 출처, 기기 종류)</td><td>설치 안내 페이지를 열 때</td><td>Supabase. 누가 눌렀는지는 남기지 않음</td></tr>
 <tr><td>함께 낚시 이름(12자까지), 프로필 사진 주소, 레벨</td><td>낚시 게임에서 '함께 낚시'를 켤 때</td><td>저장하지 않음. 같은 낚시터에 들어온 다른 이용자에게만 보임</td></tr>
 </table></div>
 <p>광고 추적, 분석 도구, 다른 서비스로의 판매는 하지 않습니다. 다만 서비스를 고치기 위해 웹의 오류 정보는 자동으로 받습니다.</p>
@@ -71,12 +74,17 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <li><b>네이버 클라우드 (지도)</b>: 지도 표시와 장소 검색. 길찾기를 누르면 목적지 좌표를 담은 네이버 지도 링크를 엽니다.</li>
 <li><b>기상청·에어코리아·국립해양조사원 (공공데이터포털)</b>: 날씨·미세먼지·물때. 대략의 위치(격자·시도·관측소)만 보냅니다.</li>
 <li><b>한국관광공사 (공공데이터포털)</b>: 여행 계획에서 여행지·캠핑장을 찾을 때 출발지 좌표를 보냅니다.</li>
-<li><b>Open-Meteo</b>: 웹의 날씨·바다·텃밭 예보. 브라우저가 대략의 좌표를 보냅니다.</li>
+<li><b>Open-Meteo</b>: 날씨·바다·대기 예보. 앱과 브라우저가 지금 보는 곳의 대략의 좌표를 보냅니다.</li>
+<li><b>Apple·Google 주소 찾기 (폰 운영체제)</b>: 앱이 장소에 이름을 붙이거나 주소로 위치를 찾을 때, 그 장소의 좌표나 주소를 폰 운영체제의 주소 찾기 기능에 보냅니다. 위치 기록 전체를 보내지는 않습니다.</li>
+<li><b>SK텔레콤 TMAP</b>, <b>OSRM (OpenStreetMap 길찾기)</b>, <b>네이버 클라우드 (길찾기)</b>: 걷기·차 길을 그릴 때 출발지와 도착지 좌표를 보냅니다.</li>
+<li><b>네이버 (검색)</b>: 장소·여행 정보를 찾을 때 검색어를 보냅니다.</li>
+<li><b>OpenStreetMap·일본 국토지리원 (지도 그림)</b>: 한국 밖 지도를 볼 때 그 화면의 지도 그림을 받아 옵니다.</li>
 <li><b>Anthropic (Claude)</b>: 여행 계획·텃밭 같은 도우미 기능을 쓸 때 사용자가 입력하거나 고른 내용(출발지 이름, 후보지, 텃밭에서 고른 사진 포함)을 보내 답을 받습니다. 위치 기록은 보내지 않습니다.</li>
 <li><b>Google·카카오</b>: 사용자가 그 계정으로 로그인할 때 이메일·이름·프로필 사진을 받습니다.</li>
 <li><b>Google Firebase App Distribution</b>: 안드로이드 베타 신청자에게 초대 메일을 보냅니다.</li>
 <li><b>Apple TestFlight</b>: 아이폰 베타 설치. Apple의 방침을 따릅니다.</li>
 </ul>
+<p>휴양림·국립공원 예약, 유튜브, 네이버·카카오·구글 지도처럼 앱 안의 링크를 누르면 그 사이트로 넘어가고, 그곳의 방침을 따릅니다.</p>
 
 <h2>4. 보관과 삭제</h2>
 <ul>
@@ -95,13 +103,13 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <p>만 14세 미만은 보호자 동의 없이 가입하지 않도록 해 주세요.</p>
 
 <h2>7. 바뀌는 경우</h2>
-<p>이 방침을 바꾸면 이 페이지에 시행일과 함께 올립니다. 2026년 11월 26일: 위치 기록을 서버로 보내지 않는 구조에 맞춰 고치고, 텃밭·여행 계획·게임 진행, 문의·오류 정보, 함께 낚시, 한국관광공사·Apple TestFlight를 더했습니다.</p>
+<p>이 방침을 바꾸면 이 페이지에 시행일과 함께 올립니다. 2026년 11월 26일: 위치 기록을 서버로 보내지 않는 구조에 맞춰 고치고, 텃밭·여행 계획·게임 진행, 문의·오류 정보, 함께 낚시, 한국관광공사·Apple TestFlight를 더했습니다. 2026년 12월 16일: 실제로 보내는 곳에 맞춰 Apple·Google 주소 찾기, TMAP·OSRM·네이버 길찾기, 네이버 검색, 앱의 Open-Meteo, 지도 그림, 움직임 종류, 기능별 사용 횟수, 링크 누른 횟수를 더했습니다.</p>
 
 <hr id="en">
 
 <h1 lang="en">BaramSori Privacy Policy</h1>
 <div lang="en">
-<p class="muted">Effective November 26, 2026 (previous: November 21, 2026) · Contact: <span>baramsori.kr@gmail.com</span></p>
+<p class="muted">Effective December 16, 2026 (previous: November 26, 2026) · Contact: <span>baramsori.kr@gmail.com</span></p>
 <p>BaramSori is a travel app that records the routes you take and the places you stop, together with its website (https://baramsori.kr/). <b>Location history (routes and stops) is stored only on your phone and is never sent to BaramSori's server.</b> To move it to another phone or view it on a computer, you use a backup file that you create yourself.</p>
 <h2>1. What we collect</h2>
 <ul>
@@ -118,7 +126,7 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <h2>2. How we use it</h2>
 <p>Only to show you your records, keep your garden, trip plans and game progress in sync between phone and web, provide features such as weather, tides, trip planning and directions, answer your feedback and fix errors.</p>
 <h2>3. Services we share data with</h2>
-<p>Supabase (Seoul region; account, garden, trip plans, game progress, feedback and error reports, beta sign-ups, fishing-together connection, relay to outside services; no location history), Naver Cloud (maps and place search; directions open a Naver Map link containing the destination), Korean public data APIs for weather, air quality and tides (approximate location only), Korea Tourism Organization (destination and campsite search; sends your starting point), Open-Meteo (web forecasts, approximate coordinates), Anthropic Claude (what you enter or choose in assistant features, such as your starting point, candidate places and a garden photo; never your location history), Google and Kakao (sign-in), Google Firebase App Distribution (Android beta invitations) and Apple TestFlight (iPhone beta).</p>
+<p>Supabase (Seoul region; account, garden, trip plans, game progress, feedback and error reports, beta sign-ups, fishing-together connection, relay to outside services; no location history), Naver Cloud (maps and place search; directions open a Naver Map link containing the destination), Korean public data APIs for weather, air quality and tides (approximate location only), Korea Tourism Organization (destination and campsite search; sends your starting point), Open-Meteo (weather, sea and air forecasts in the app and on the web; approximate coordinates of the area you are viewing), your phone's Apple or Google geocoder (when the app names a place or looks up an address, it sends that place's coordinates or address; never your whole location history), SK Telecom TMAP, OSRM (OpenStreetMap routing) and Naver Cloud directions (start and end coordinates when drawing a walking or driving route), Naver search (search words), OpenStreetMap and Japan's GSI map tiles (when you view maps outside Korea), Anthropic Claude (what you enter or choose in assistant features, such as your starting point, candidate places and a garden photo; never your location history), Google and Kakao (sign-in), Google Firebase App Distribution (Android beta invitations) and Apple TestFlight (iPhone beta). We also keep a daily usage count per feature for signed-in users (to enforce daily limits) and an anonymous count of install-link clicks. Motion type (walking, driving, still) is used only on your phone to choose how often to record and is never stored. Links to reservation sites, YouTube and map apps take you to those sites, which follow their own policies.</p>
 <h2>4. Retention and deletion</h2>
 <p>Location history, workouts and place notes stay on your phone until you delete them. Garden, trip plans and game progress on our server are kept while you use your account. You can delete your account yourself (in the app under <b>Settings → My account</b>; on the web, click your name at the top right and choose <b>My account → Delete account</b>); your account and its garden, trip plans and game progress are deleted immediately and cannot be restored, while records on your phone stay there. Beta sign-up details are deleted when the beta ends or when you delete your account. You can also email us, including to delete feedback or error reports, and we will do it within 7 days. Backup files opened on the web are read only in your browser and never uploaded.</p>
 <h2>5. Your rights</h2>
@@ -126,7 +134,7 @@ nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 <h2>6. Children</h2>
 <p>Children under 14 should not sign up without a parent's consent.</p>
 <h2>7. Changes</h2>
-<p>If this policy changes, we will post the new version here with its effective date. November 26, 2026: updated for the structure in which location history is never sent to our server, and added garden, trip plans, game progress, feedback and error reports, fishing together, Korea Tourism Organization and Apple TestFlight.</p>
+<p>If this policy changes, we will post the new version here with its effective date. November 26, 2026: updated for the structure in which location history is never sent to our server, and added garden, trip plans, game progress, feedback and error reports, fishing together, Korea Tourism Organization and Apple TestFlight. December 16, 2026: added the services the app actually uses (Apple/Google geocoding, TMAP, OSRM, Naver directions and search, Open-Meteo in the app, map tiles), motion type, daily usage counts and install-link click counts.</p>
 </div>
 </div>
 <script src="js/report.js?v=20261126a"></script>
