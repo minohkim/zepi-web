@@ -565,50 +565,20 @@
         '<button type="button" class="btn" data-dsong="' + i + '" aria-label="' + esc(t("노래 이야기와 듣기")) + ": " + esc(x.song.title) + '">▶</button></span></div>').join("") + tools;
   }
   // ---------- 다녀온 사람들 블로그 (목록은 누구나, 요약은 로그인한 사람만) ----------
-  const blogData = {}; // 검색어 → { items, sum, err, busy, sumBusy, sumErr }
   let blogQ = "";
   function blogQuery(c, st) {
     const city = (c.area || "").split(" ")[1] || "";
     const name = String(st.name || "").replace(/[·+]/g, " ").replace(/\s+/g, " ").trim();
     return (city && !name.includes(city) ? city + " " + name : name).slice(0, 40);
   }
-  async function blogLoad(q) {
-    const d = blogData[q] || (blogData[q] = {});
-    const redraw = () => { if (blogQ === q && $("courseBox")) $("courseBox").innerHTML = courseHtml(); };
-    // 응답이 오지 않으면 끊어요 — 안 그러면 '찾는 중…'·'요약하는 중…'에서 영영 멈춰요 (QA 11-27)
-    const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(t("서버가 잠시 대답하지 않아요. 잠시 뒤 다시 해 주세요."))), ms))]);
-    if (!d.items && !d.busy) {
-      d.busy = true; d.err = ""; redraw(); // 누르자마자 '블로그 찾는 중…'이 보이게
-      try { d.items = (await within(ZAPP.pub("/blog?q=" + encodeURIComponent(q)), 15000)).items || []; } catch (e) { d.err = e.message || String(e); }
-      d.busy = false; redraw();
-    }
-    if (Array.isArray(d.items) && d.items.length && ZAPP.signedIn() && !d.sum && !d.sumBusy && !d.sumErr) {
-      d.sumBusy = true; redraw();
-      try { const j = await within(ZAPP.proxy("/blogsum?q=" + encodeURIComponent(q)), 60000); d.sum = j.sum; if (j.items && j.items.length) d.items = j.items; } catch (e) { d.sumErr = e.message || String(e); }
-      d.sumBusy = false; redraw();
-    }
-  }
+  // 블로그 불러오기·그리기는 js/blog.js (여행 계획과 같이 써요)
+  function blogRedraw() { if ($("courseBox")) $("courseBox").innerHTML = courseHtml(); }
+  function blogLoad(q) { return ZBLOG.load(q, blogRedraw); }
   function blogHtml(c) {
     const qs = c.stops.map((st) => [st.name, blogQuery(c, st)]);
     let h = '<div class="blogbox"><div class="ctitle2">📝 ' + esc(t("다녀온 사람들 블로그")) + "</div>" +
       '<div class="chips" role="group" aria-label="' + esc(t("블로그 볼 곳")) + '">' + qs.map(([n, q]) => '<button type="button" data-blog="' + esc(q) + '" aria-pressed="' + (q === blogQ) + '"' + (q === blogQ ? ' class="on"' : "") + ">" + esc(n) + "</button>").join("") + "</div>";
-    const d = blogQ && qs.some((x) => x[1] === blogQ) ? blogData[blogQ] : null;
-    if (!d) return h + '<div class="muted">' + esc(t("장소를 누르면 다녀온 사람들 글을 모아 보여 줘요.")) + "</div></div>";
-    if (d.busy) return h + '<div class="muted">' + esc(t("블로그 찾는 중…")) + "</div></div>";
-    if (d.err) return h + '<div class="muted">' + esc(t("블로그를 불러오지 못했어요.")) + " " + esc(d.err) + "</div></div>";
-    if (!Array.isArray(d.items) || !d.items.length) return h + '<div class="muted">' + esc(t("이 곳은 블로그 글을 찾지 못했어요.")) + "</div></div>";
-    if (!ZAPP.signedIn()) h += '<div class="needlogin">' + esc(t("로그인하면 이 글들을 읽고 볼거리·맛집·팁을 요약해 드려요. 무료예요.")) + ' <button class="btn primary" type="button" data-blog-login>' + esc(t("로그인")) + "</button></div>";
-    else if (d.sumBusy) h += '<div class="muted">✨ ' + esc(t("글을 읽고 요약하는 중… (10초쯤)")) + "</div>";
-    else if (d.sumErr) h += '<div class="muted">' + esc(t("요약하지 못했어요.")) + " " + esc(d.sumErr) + "</div>";
-    else if (d.sum && typeof d.sum === "object") {
-      const S = d.sum, part = (emoji, label, arr) => Array.isArray(arr) && arr.length ? '<div class="bsum"><b>' + emoji + " " + esc(t(label)) + "</b><ul>" + arr.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "";
-      h += '<div class="bsumbox">' + (S.one && typeof S.one === "string" ? '<div class="bone">✨ ' + esc(S.one) + "</div>" : "") +
-        part("👀", "볼거리", S.see) + part("🍽️", "먹을 곳", S.eat) + part("💡", "팁", S.tips) + part("⚠️", "아쉬운 점", S.warn) +
-        '<div class="muted small">' + esc(t("AI가 아래 블로그 글을 읽고 정리했어요. 숫자는 글 번호예요. 가기 전에 한 번 더 확인하세요.")) + "</div></div>";
-    }
-    h += '<ol class="bloglist">' + d.items.map((x) => '<li><a href="' + esc(x.link) + '" ' + ext + ">" + esc(x.title) + "</a>" +
-      '<div class="muted">' + esc(x.blogger) + (x.date ? " · " + esc(x.date) : "") + (x.ad ? ' · <span class="pill">' + esc(t("협찬")) + "</span>" : "") + "</div></li>").join("") + "</ol>";
-    return h + "</div>";
+    return h + ZBLOG.body(blogQ && qs.some((x) => x[1] === blogQ) ? blogQ : "") + "</div>";
   }
   function courseHtml() {
     const bands = '<div class="chips cband" role="group" aria-label="' + esc(t("거리로 고르기")) + '">' +
@@ -1094,8 +1064,7 @@
   // 로그인 상태가 바뀌면 다시
   window.addEventListener("zapp-auth", () => {
     shownFor = ""; if (window.ZAPP_READY && !$("view-today").hidden) render(true);
-    // 블로그를 열어 둔 채 '로그인'을 눌러 로그인했으면 요약을 바로 받아요 (목록만 남고 아무 일도 없던 것, QA 11-27)
-    if (blogQ && ZAPP.signedIn()) blogLoad(blogQ);
+    // 블로그를 열어 둔 채 로그인하면 요약은 js/blog.js 가 바로 받아요 (QA 11-27)
   });
   // app.html 준비가 이 파일보다 먼저 끝났으면(예: CDN 실패) 지금 그려요
   if (window.ZAPP_READY && !$("view-today").hidden) render(false);

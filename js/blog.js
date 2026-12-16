@@ -1,0 +1,100 @@
+// 다녀온 사람들 블로그 — 오늘(코스 카드)·여행 계획이 같이 써요
+// 목록은 누구나 (jepi-proxy /blog), 요약은 로그인한 사람만 (/blogsum). 요약의 먹을 곳에 백년가게면 🏮 표시
+(function () {
+  const t = window.ZI18N.t;
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ext = 'target="_blank" rel="noopener"';
+  const EAT = new Set(["food", "bakery", "cafe", "market"]);
+  const data = {}; // 검색어 → { items, sum, err, busy, sumBusy, sumErr }
+  const subs = {}; // 검색어 → 다시 그리기 함수들
+
+  // ---------- 백년가게 (data/baek.json: 시군구 코드 → [이름, 주소, 종류]) ----------
+  let baekP = null, baekAll = null, baekBy = null;
+  function baek() {
+    if (!baekP) baekP = fetch("data/baek.json").then((r) => r.json()).catch(() => ({})).then((j) => {
+      baekBy = j; baekAll = [];
+      for (const code of Object.keys(j)) for (const b of j[code] || []) if (EAT.has(b[2]) && String(b[0]).replace(/\s/g, "").length >= 3) baekAll.push({ name: String(b[0]), code, addr: String(b[1] || "") });
+      baekAll.sort((a, b) => b.name.length - a.name.length); // 긴 이름 먼저 (짧은 이름이 긴 이름 안에 들어 있을 때)
+      return j;
+    });
+    return baekP;
+  }
+  const squash = (s) => String(s).replace(/[\s()（）·.]/g, "");
+  // 요약 한 줄에 백년가게 이름이 들어 있으면 그 가게 (지역 코드를 알면 그 동네 가게를 먼저)
+  function baekIn(line, code) {
+    if (!baekAll) return null;
+    const L = squash(line);
+    const local = code ? baekAll.filter((b) => b.code === String(code)) : [];
+    for (const b of local.concat(baekAll)) if (L.includes(squash(b.name))) return b;
+    return null;
+  }
+  const mapLink = (name, addr) => "https://map.naver.com/p/search/" + encodeURIComponent((name + " " + String(addr || "").split(" ").slice(0, 2).join(" ")).trim());
+
+  // ---------- 불러오기 ----------
+  function notify(q) { for (const f of subs[q] || []) try { f(); } catch (e) { /* 그 화면이 닫혔어요 */ } }
+  const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(t("서버가 잠시 대답하지 않아요. 잠시 뒤 다시 해 주세요."))), ms))]);
+  async function load(q, redraw) {
+    if (!q) return;
+    if (redraw) { subs[q] = (subs[q] || []).filter((f) => f !== redraw); subs[q].push(redraw); }
+    const d = data[q] || (data[q] = {});
+    if (!d.items && !d.busy) {
+      d.busy = true; d.err = ""; notify(q); // 누르자마자 '블로그 찾는 중…'
+      try { d.items = (await within(ZAPP.pub("/blog?q=" + encodeURIComponent(q)), 15000)).items || []; } catch (e) { d.err = e.message || String(e); }
+      d.busy = false; notify(q);
+    }
+    if (Array.isArray(d.items) && d.items.length && ZAPP.signedIn() && !d.sum && !d.sumBusy && !d.sumErr) {
+      d.sumBusy = true; notify(q);
+      baek().then(() => notify(q));
+      try { const j = await within(ZAPP.proxy("/blogsum?q=" + encodeURIComponent(q)), 60000); d.sum = j.sum; if (j.items && j.items.length) d.items = j.items; } catch (e) { d.sumErr = e.message || String(e); }
+      d.sumBusy = false; notify(q);
+    }
+  }
+  // 로그인하면 열어 둔 블로그의 요약을 바로 받아요
+  function relogin() { for (const q of Object.keys(data)) if ((subs[q] || []).length && data[q].items && data[q].items.length && !data[q].sum) { data[q].sumErr = ""; load(q); } }
+  window.addEventListener("zapp-auth", () => { if (window.ZAPP && ZAPP.signedIn()) relogin(); });
+
+  // ---------- 그리기 (머리글·장소 칩은 부르는 쪽이) ----------
+  // opts.code: 시군구 코드 (알면 그 동네 백년가게를 먼저 찾고, '이 동네 백년가게' 줄을 붙여요)
+  function body(q, opts) {
+    opts = opts || {};
+    const d = q ? data[q] : null;
+    if (!d) return '<div class="muted">' + esc(t("장소를 누르면 다녀온 사람들 글을 모아 보여 줘요.")) + "</div>";
+    if (d.busy) return '<div class="muted">' + esc(t("블로그 찾는 중…")) + "</div>";
+    if (d.err) return '<div class="muted">' + esc(t("블로그를 불러오지 못했어요.")) + " " + esc(d.err) + "</div>";
+    if (!Array.isArray(d.items) || !d.items.length) return '<div class="muted">' + esc(t("이 곳은 블로그 글을 찾지 못했어요.")) + "</div>";
+    let h = "";
+    if (!ZAPP.signedIn()) h += '<div class="needlogin">' + esc(t("로그인하면 이 글들을 읽고 볼거리·맛집·팁을 요약해 드려요. 무료예요.")) + ' <button class="btn primary" type="button" data-blog-login>' + esc(t("로그인")) + "</button></div>";
+    else if (d.sumBusy) h += '<div class="muted">✨ ' + esc(t("글을 읽고 요약하는 중… (10초쯤)")) + "</div>";
+    else if (d.sumErr) h += '<div class="muted">' + esc(t("요약하지 못했어요.")) + " " + esc(d.sumErr) + "</div>";
+    else if (d.sum && typeof d.sum === "object") {
+      const S = d.sum;
+      const li = (x, eat) => {
+        const b = eat ? baekIn(x, opts.code) : null;
+        return "<li>" + esc(x) + (b ? ' <a class="pill baek" href="' + esc(mapLink(b.name, b.addr)) + '" ' + ext + ' title="' + esc(t("중기부 지정 백년가게 (30년 넘게 이어 온 노포)")) + '">🏮 ' + esc(t("백년가게")) + "</a>" : "") + "</li>";
+      };
+      const part = (emoji, label, arr, eat) => Array.isArray(arr) && arr.length ? '<div class="bsum"><b>' + emoji + " " + esc(t(label)) + "</b><ul>" + arr.map((x) => li(String(x), eat)).join("") + "</ul></div>" : "";
+      h += '<div class="bsumbox">' + (S.one && typeof S.one === "string" ? '<div class="bone">✨ ' + esc(S.one) + "</div>" : "") +
+        part("👀", "볼거리", S.see) + part("🍽️", "먹을 곳", S.eat, true) + part("💡", "팁", S.tips) + part("⚠️", "아쉬운 점", S.warn);
+      // 이 동네 백년가게 (요약에 안 나온 곳도)
+      if (opts.code && baekBy && Array.isArray(baekBy[opts.code])) {
+        const eats = baekBy[opts.code].filter((b) => EAT.has(b[2])).slice(0, 6);
+        if (eats.length) h += '<div class="bsum"><b>🏮 ' + esc(t("이 동네 백년가게")) + '</b><div class="chips">' + eats.map((b) => '<a href="' + esc(mapLink(b[0], b[1])) + '" ' + ext + ">" + esc(b[0]) + "</a>").join("") + "</div></div>";
+      }
+      h += '<div class="muted small">' + esc(t("AI가 아래 블로그 글을 읽고 정리했어요. 숫자는 글 번호예요. 가기 전에 한 번 더 확인하세요.")) + "</div></div>";
+    }
+    h += '<ol class="bloglist">' + d.items.map((x) => '<li><a href="' + esc(x.link) + '" ' + ext + ">" + esc(x.title) + "</a>" +
+      '<div class="muted">' + esc(x.blogger) + (x.date ? " · " + esc(x.date) : "") + (x.ad ? ' · <span class="pill">' + esc(t("협찬")) + "</span>" : "") + "</div></li>").join("") + "</ol>";
+    return h;
+  }
+
+  // 시군구 → 검색어 ('경상남도','의령군' → '의령 여행', '부산광역시','해운대구' → '부산 해운대 여행')
+  function regionQuery(sido, name) {
+    const s = String(sido || "").replace(/(특별자치도|특별자치시|광역시|특별시|도)$/, "").replace(/^(경상|전라|충청)(남|북)$/, (m, a, b) => a[0] + b);
+    let n = String(name || "").split(" ").pop();
+    const base = n.length > 2 ? n.replace(/(시|군|구)$/, "") : n;
+    const metro = /광역시|특별시/.test(String(sido || "")) && /구$/.test(n);
+    return ((metro ? s + " " : "") + base + " 여행").slice(0, 40);
+  }
+
+  window.ZBLOG = { load, body, regionQuery, baek, _baekIn: baekIn };
+})();
