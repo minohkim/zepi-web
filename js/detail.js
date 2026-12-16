@@ -119,6 +119,7 @@
       if (e.target === dlg) dlg.close(); // 바깥 누르면 닫기
       const b = e.target.closest("[data-dact]");
       if (b && dlg._acts && dlg._acts[+b.dataset.dact]) { e.preventDefault(); const f = dlg._acts[+b.dataset.dact]; dlg.close(); f(); }
+      if (e.target.closest("[data-dblog]") && dlg._blog) { e.preventDefault(); dlg._blog(); return; }
       const sub = e.target.closest("[data-dsub]");
       if (sub && dlg._subs && dlg._subs[+sub.dataset.dsub]) { e.preventDefault(); open(dlg._subs[+sub.dataset.dsub]); }
     });
@@ -129,7 +130,8 @@
   /**
    * opts: { title, emoji, sub, facts:[[icon,text]], lat, lng, addr, query, around:[lat,lng],
    *         tour(bool,기본 true), tourType, weather(기본 true), nearby(기본 true),
-   *         primary:{label, run}, links:[{label, href}], spots: async () => [{title, sub, opts}] }
+   *         primary:{label, run}, links:[{label, href}], spots: async () => [{title, sub, opts}],
+   *         blog: '의령 화정소바' (다녀온 사람들 블로그 검색어), blogCode: 시군구 코드 }
    */
   function open(o) {
     const d = shell();
@@ -157,6 +159,10 @@
         h += '<h3 class="dsec">' + esc(t("근처에 함께 갈 곳")) + "</h3>";
         for (const n of st.near) h += row("🌿", n.title + " · " + kmTxt(n.km) + "km");
       }
+      if (o.blog && window.ZBLOG) {
+        h += '<h3 class="dsec">📝 ' + esc(t("다녀온 사람들 블로그")) + "</h3>";
+        h += st.blog ? '<div class="blogbox">' + ZBLOG.body(o.blog, { code: o.blogCode }) + "</div>" : '<div class="chips"><button type="button" data-dblog>' + esc(t("블로그 보기")) + "</button></div>";
+      }
       if (st.busy) h += '<div class="muted dbusy">' + esc(t("더 찾아보는 중…")) + "</div>";
       if (!signed() && o.tour !== false && !st.busy && !I) h += '<div class="muted dbusy">' + esc(t("로그인하면 영업시간·대표 메뉴·이야기까지 보여요.")) + "</div>";
       h += '<div class="dacts">';
@@ -171,6 +177,7 @@
     if (!d.open) d.showModal();
     const token = (d._token = {});
     const set = (f) => { if (d._token !== token) return; f(); draw(); };
+    d._blog = o.blog && window.ZBLOG ? () => { st.blog = true; draw(); ZBLOG.baek(); ZBLOG.load(o.blog, () => { if (d._token === token && d.open) draw(); }); } : null;
     const here = window.ZLOC && ZLOC.cur;
     (async () => {
       const jobs = [];

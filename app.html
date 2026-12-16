@@ -466,6 +466,8 @@ body { margin: 0; }
   .bsumbox .bone{font-weight:700}
   .bsum ul{margin:2px 0 0;padding-left:18px}
   .bsum li{margin:2px 0}
+  .bwant{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .bwant .pill{font-size:12px}
   .bsum a.baek{text-decoration:none;font-size:12px;white-space:nowrap}
   .bloglist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
   .bloglist a{min-height:32px;display:inline-flex;align-items:center;word-break:break-all}
@@ -2411,6 +2413,29 @@ body { margin: 0; }
       return { conq: new Set([...D.conq.keys(), ...D.manual].map(String)), notes: D.notes.filter((n) => !n.tags.includes("집") && !n.tags.includes("회사")) };
     },
     signedIn: () => !!session,
+    // 블로그에서 꼽힌 곳을 장소 메모 '가고 싶은 곳'으로 담기 ([{name, lat, lng, memo}]) → 담은 수
+    addWant: async (list) => {
+      if (!session || !D || source === "sample") throw new Error(t("로그인하고 내 기록을 불러온 뒤에 담을 수 있어요."));
+      const now = Date.now(), TAG = "가고 싶은 곳";
+      const byKey = new Map(D.notes.map((n) => [n.key, n]));
+      const out = new Map();
+      for (const p of list) {
+        if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) continue;
+        const key = p.lat.toFixed(3) + "," + p.lng.toFixed(3);
+        const old = out.get(key) || byKey.get(key);
+        const tags = new Set(old ? old.tags : []); tags.add(TAG);
+        const line = [p.name, p.memo].filter(Boolean).join(" · ");
+        const has = old && old.memo && old.memo.split("\n").some((l) => l === p.name || l.startsWith(p.name + " · "));
+        const memo = old && old.memo ? (has ? old.memo : old.memo + "\n" + line) : line;
+        out.set(key, { key, lat: old ? old.lat : p.lat, lng: old ? old.lng : p.lng, tags: [...tags], rating: old ? old.rating : 0, memo: memo.slice(0, 500) });
+      }
+      const rowsUp = [...out.values()].map((n, i) => ({ user_id: session.uid, key: n.key, lat: n.lat, lng: n.lng, tags: n.tags.join(","), rating: n.rating, memo: n.memo, updated: now + i }));
+      if (!rowsUp.length) return 0;
+      await sb("place_notes?on_conflict=user_id,key", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rowsUp) });
+      for (const r of rowsUp) { D.notes = D.notes.filter((x) => x.key !== r.key); D.notes.unshift(noteFromRow(r)); }
+      try { renderNotes(); } catch (e) {}
+      return rowsUp.length;
+    },
     // 놀이(게임)에서 쓰는 내 이름·프로필 사진 (카카오·구글). 이름이 없으면 비워 둬요 — 이메일 앞부분을 이름으로 주면 '함께 낚시'에서 남에게 보여요 (QA 11-25)
     me: () => (session ? { name: session.name || "", avatar: session.avatar || "" } : null),
     openLogin: () => { loginMsg(""); loginDlg.showModal(); },
@@ -2448,13 +2473,13 @@ body { margin: 0; }
 <script src="js/lunar.js?v=20261126a"></script>
 <script src="js/report.js?v=20261126a"></script>
 <script src="js/today-line.js?v=20261127a"></script>
-<script src="js/detail.js?v=20261202a"></script>
+<script src="js/detail.js?v=20261216b"></script>
 <script src="js/night-sky.js?v=20261201a"></script>
-<script src="js/blog.js?v=20261216a"></script>
+<script src="js/blog.js?v=20261216b"></script>
 <script src="js/today.js?v=20261216a"></script>
 <script src="js/sea.js?v=20261127a"></script>
 <script src="js/docs.js?v=20261126a"></script>
-<script src="js/plan.js?v=20261216a"></script>
+<script src="js/plan.js?v=20261216b"></script>
 <script src="js/farm-data.js?v=20261126a"></script>
 <script src="js/farm.js?v=20261127a"></script>
 <script src="js/more.js?v=20261126a"></script>

@@ -669,6 +669,12 @@ JSON 하나만 답해:
     if (m) return at(p.plan_b, +m[1]);
     return null;
   }
+  // 일정 칸이 어느 시군구인지: 담은 곳 중 이름이 들어 있는 곳 → 없으면 첫 곳
+  function itemRegion(it) {
+    const picked = (st.cands || []).filter((c) => (st.picks || []).includes(c.code));
+    const bare = (n) => String(n).replace(/(시|군|구)$/, "");
+    return picked.find((c) => String(it.title).includes(bare(c.name))) || picked[0] || null;
+  }
   async function openItem(d) {
     const ref = rawItem((d.opt || d.pinfo).split("|")[0]);
     if (!ref) return;
@@ -685,7 +691,9 @@ JSON 하나만 답해:
       if (isBaek(it.title)) facts.push(["🏮", t("30년 넘게 한자리를 지켜 온 가게라 중소벤처기업부가 백년가게로 지정했어요")]);
       if (it.why) facts.push(["💡", it.why]);
       if (it.tip) facts.push(["📝", it.tip]);
-      ZDETAIL.open({ title: it.title, emoji: Object.prototype.hasOwnProperty.call(KIND, it.kind) ? KIND[it.kind] : "📍", lat: it.lat, lng: it.lng, around, facts });
+      const pk = itemRegion(it);
+      const blog = pk && it.kind !== "move" && it.kind !== "free" ? (ZBLOG.regionQuery(pk.sido, pk.name).replace(/\s*여행$/, "") + " " + it.title).slice(0, 40) : "";
+      ZDETAIL.open({ title: it.title, emoji: Object.prototype.hasOwnProperty.call(KIND, it.kind) ? KIND[it.kind] : "📍", lat: it.lat, lng: it.lng, around, facts, blog, blogCode: pk ? pk.code : "" });
       return;
     }
     const oi = +d.opt.split("|")[1], o = it.options[oi];

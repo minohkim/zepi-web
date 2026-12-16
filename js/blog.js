@@ -92,12 +92,67 @@
         const eats = baekBy[opts.code].filter((b) => EAT.has(b[2])).slice(0, 6);
         if (eats.length) h += '<div class="bsum"><b>🏮 ' + esc(t("이 동네 백년가게")) + '</b><div class="chips">' + eats.map((b) => '<a href="' + esc(mapLink(b[0], b[1])) + '" ' + ext + ">" + esc(b[0]) + "</a>").join("") + "</div></div>";
       }
+      // 여러 글에서 꼽힌 곳 → 가고 싶은 곳에 한 번에
+      const P = wantList(S);
+      if (P.length) {
+        h += '<div class="bsum"><b>📌 ' + esc(t(P[0].n >= 2 ? "여러 글에서 꼽힌 곳" : "글에 나온 곳")) + '</b><div class="bwant">' +
+          P.map((x) => '<span class="pill">' + esc(x.name) + (x.n >= 2 ? " ×" + x.n : "") + "</span>").join("") +
+          ' <button type="button" class="btn" data-bwant="' + esc(q) + '"' + (d.wantBusy ? " disabled" : "") + ">♡ " + esc(t("가고 싶은 곳에 담기")) + "</button></div>" +
+          (d.wantMsg ? '<div class="muted small" role="status">' + esc(d.wantMsg) + "</div>" : "") + "</div>";
+      }
       h += '<div class="muted small">' + esc(t("AI가 아래 블로그 글을 읽고 정리했어요. 숫자는 글 번호예요. 가기 전에 한 번 더 확인하세요.")) + "</div></div>";
     }
     h += '<ol class="bloglist">' + d.items.map((x) => '<li><a href="' + esc(x.link) + '" ' + ext + ">" + esc(x.title) + "</a>" +
       '<div class="muted">' + esc(x.blogger) + (x.date ? " · " + esc(x.date) : "") + (x.ad ? ' · <span class="pill">' + esc(t("협찬")) + "</span>" : "") + "</div></li>").join("") + "</ol>";
     return h;
   }
+
+  // 담을 곳: 두 글 이상에서 꼽힌 곳, 없으면 많이 나온 3곳 (숙소는 빼요)
+  function wantList(S) {
+    const P = (Array.isArray(S && S.places) ? S.places : []).filter((x) => x && x.name && x.kind !== "stay");
+    const many = P.filter((x) => x.n >= 2);
+    return (many.length ? many : P.slice(0, 3)).slice(0, 6);
+  }
+  // 이름으로 네이버 장소 검색해서 좌표 (그 동네 주소일 때만)
+  async function locate(base, name) {
+    try {
+      const j = await ZAPP.proxy("/naver/search/v1/local?display=3&query=" + encodeURIComponent((base + " " + name).slice(0, 60)));
+      const town = base.split(" ").pop();
+      for (const it of j.items || []) {
+        const addr = String(it.roadAddress || it.address || "");
+        if (town && !addr.includes(town)) continue;
+        const y = +it.mapy, x = +it.mapx;
+        if (y && x) return { lat: y > 1000 ? y / 1e7 : y, lng: x > 1000 ? x / 1e7 : x };
+      }
+    } catch (e) {}
+    return null;
+  }
+  async function addWant(q) {
+    const d = data[q];
+    if (!d || !d.sum || d.wantBusy) return;
+    if (!ZAPP.signedIn()) { ZAPP.openLogin(); return; }
+    const base = q.replace(/\s*여행$/, "").trim().split(" ")[0]; // '의령 여행'·'의령 화정소바' → '의령' (주소에 이 낱말이 있어야 해요)
+    const P = wantList(d.sum);
+    d.wantBusy = true; d.wantMsg = t("장소를 찾는 중이에요…"); notify(q);
+    try {
+      const found = [], miss = [];
+      await Promise.all(P.map(async (x) => {
+        const c = await locate(base, x.name);
+        if (c) found.push({ name: x.name, lat: c.lat, lng: c.lng, memo: "블로그 " + x.n + "곳에서 꼽음" /* 메모는 한국어 그대로 (앱과 같이) */ }); else miss.push(x.name);
+      }));
+      const n = found.length ? await ZAPP.addWant(found) : 0;
+      d.wantMsg = (n ? t("{n}곳을 장소 메모 '가고 싶은 곳'에 담았어요. 폰에는 다음에 앱을 열 때 들어가요.", { n }) : t("담을 곳을 지도에서 찾지 못했어요.")) +
+        (miss.length ? " " + t("못 찾은 곳: {x}", { x: miss.join(", ") }) : "");
+    } catch (e) { d.wantMsg = t("담지 못했어요.") + " " + (e.message || e); }
+    d.wantBusy = false; notify(q);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-bwant]");
+    if (b) { e.preventDefault(); addWant(b.dataset.bwant); return; }
+    // 상세 시트 안의 블로그 '로그인' (오늘·여행 계획 화면 안은 그쪽이 처리해요)
+    const l = e.target.closest(".detaildlg [data-blog-login]");
+    if (l) { e.preventDefault(); const dl = l.closest("dialog"); if (dl) dl.close(); ZAPP.openLogin(); }
+  });
 
   // 시군구 → 검색어 ('경상남도','의령군' → '의령 여행', '부산광역시','해운대구' → '부산 해운대 여행')
   function regionQuery(sido, name) {
@@ -120,5 +175,5 @@
     return { eat: clean(S.eat), see: clean(S.see), tips: clean(S.tips), warn: clean(S.warn) };
   }
 
-  window.ZBLOG = { load, body, regionQuery, baek, eats, areaCode, _baekIn: baekIn };
+  window.ZBLOG = { load, body, regionQuery, baek, eats, areaCode, wantList, _baekIn: baekIn };
 })();
