@@ -28,6 +28,17 @@
     for (const b of local.concat(baekAll)) if (L.includes(squash(b.name))) return b;
     return null;
   }
+  // '경남 의령' 같은 코스 지역 → 시군구 코드 (백년가게 주소의 앞 두 낱말로 맞춰요. 모르면 "")
+  function areaCode(area) {
+    if (!baekBy) return "";
+    const [sd, city] = String(area || "").split(" ");
+    if (!sd || !city) return "";
+    for (const code of Object.keys(baekBy)) {
+      const a = String((baekBy[code][0] || [])[1] || "").split(" ");
+      if (a[0] === sd && a[1] && a[1].replace(/(시|군|구)$/, "") === city.replace(/(시|군|구)$/, "")) return code;
+    }
+    return "";
+  }
   const mapLink = (name, addr) => "https://map.naver.com/p/search/" + encodeURIComponent((name + " " + String(addr || "").split(" ").slice(0, 2).join(" ")).trim());
 
   // ---------- 불러오기 ----------
@@ -56,7 +67,8 @@
   // ---------- 그리기 (머리글·장소 칩은 부르는 쪽이) ----------
   // opts.code: 시군구 코드 (알면 그 동네 백년가게를 먼저 찾고, '이 동네 백년가게' 줄을 붙여요)
   function body(q, opts) {
-    opts = opts || {};
+    opts = Object.assign({}, opts || {});
+    if (!opts.code && opts.area) opts.code = areaCode(opts.area);
     const d = q ? data[q] : null;
     if (!d) return '<div class="muted">' + esc(t("장소를 누르면 다녀온 사람들 글을 모아 보여 줘요.")) + "</div>";
     if (d.busy) return '<div class="muted">' + esc(t("블로그 찾는 중…")) + "</div>";
@@ -96,5 +108,17 @@
     return ((metro ? s + " " : "") + base + " 여행").slice(0, 40);
   }
 
-  window.ZBLOG = { load, body, regionQuery, baek, _baekIn: baekIn };
+  // 일정 짜기에 넘길 '다녀온 사람들이 꼽은 곳' (로그인했을 때만, 실패하면 빈 값). 서버가 7일 저장해 둬요
+  async function eats(q) {
+    const d = data[q] || (data[q] = {});
+    if (!d.sum && ZAPP.signedIn()) {
+      try { const j = await within(ZAPP.proxy("/blogsum?q=" + encodeURIComponent(q)), 30000); d.sum = j.sum; if (j.items && j.items.length) d.items = j.items; } catch (e) { return null; }
+    }
+    const S = d.sum;
+    if (!S || typeof S !== "object") return null;
+    const clean = (a) => (Array.isArray(a) ? a.map((x) => String(x).replace(/\s*(\[\d+\])+\s*/g, " ").trim()).filter(Boolean).slice(0, 5) : []);
+    return { eat: clean(S.eat), see: clean(S.see), tips: clean(S.tips), warn: clean(S.warn) };
+  }
+
+  window.ZBLOG = { load, body, regionQuery, baek, eats, areaCode, _baekIn: baekIn };
 })();

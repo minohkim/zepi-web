@@ -573,12 +573,12 @@
   }
   // 블로그 불러오기·그리기는 js/blog.js (여행 계획과 같이 써요)
   function blogRedraw() { if ($("courseBox")) $("courseBox").innerHTML = courseHtml(); }
-  function blogLoad(q) { return ZBLOG.load(q, blogRedraw); }
+  function blogLoad(q) { ZBLOG.baek().then(blogRedraw); return ZBLOG.load(q, blogRedraw); }
   function blogHtml(c) {
     const qs = c.stops.map((st) => [st.name, blogQuery(c, st)]);
     let h = '<div class="blogbox"><div class="ctitle2">📝 ' + esc(t("다녀온 사람들 블로그")) + "</div>" +
       '<div class="chips" role="group" aria-label="' + esc(t("블로그 볼 곳")) + '">' + qs.map(([n, q]) => '<button type="button" data-blog="' + esc(q) + '" aria-pressed="' + (q === blogQ) + '"' + (q === blogQ ? ' class="on"' : "") + ">" + esc(n) + "</button>").join("") + "</div>";
-    return h + ZBLOG.body(blogQ && qs.some((x) => x[1] === blogQ) ? blogQ : "") + "</div>";
+    return h + ZBLOG.body(blogQ && qs.some((x) => x[1] === blogQ) ? blogQ : "", { area: c.area }) + "</div>";
   }
   function courseHtml() {
     const bands = '<div class="chips cband" role="group" aria-label="' + esc(t("거리로 고르기")) + '">' +

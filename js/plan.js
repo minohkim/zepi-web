@@ -320,6 +320,7 @@
 - 느린 여행이야: 하루에 들르는 장소(spot·food·fish·walk·view·cafe)는 많아야 3곳. 빨리 많이 보는 일정 말고, 한 곳에 오래 머무르게 stay_min을 넉넉히.
 - 하루에 한 칸은 kind "free"(비워둠) 60분: "아무것도 안 하는 1시간". why는 쉬는 이유 한 줄(예: "물가에 앉아 바람 소리 듣기"). options에 그 근처 목록 장소 2~3개 이름을 넣어서 마음이 동하면 현장에서 고르게 해.
 - 먹거리 칸은 "갈 만한 곳" 중 kind가 "백년가게"로 시작하는 곳(30년 넘은 중기부 지정 노포)이 있으면 우선 넣고, why에 노포라는 점을 살려 써.
+- 후보지에 "다녀온 사람들 블로그"(블로그 글을 요약한 것)가 있으면: 거기 나온 맛집·볼거리가 "갈 만한 곳" 목록에도 있으면 우선 넣고 why에 "다녀온 사람들이 꼽은 곳"을 살려. 목록에 없는 곳은 칸으로 만들지 말고 근처 칸의 tip이나 options에 이름만 (좌표를 지어내지 마). warn(아쉬운 점)은 tip·plan_b에 반영.
 - 술은 운전이 끝난 뒤 숙소에서만. 밤 기온이 낮거나 비 예보면 챙길 것·plan_b에 반영.
 - why: 왜 이 시간에 여기인지 구체적으로 한 줄 (예: "간조 13:40, 물 빠진 갯벌이 가장 넓을 때"). 뻔한 소개 문구 금지.
 - tip: 현장에서 쓸 실전 팁 한 줄 (주차, 붐비는 시간, 챙길 것 등). 모르면 비워.
@@ -332,6 +333,7 @@
 JSON 하나만 답해:
 {"title":"","hook":"","days":[{"label":"11월 14일 (토)","items":[{"time":"07:30","title":"","why":"","tip":"","kind":"move","stay_min":0,"drive_min":0,"lat":null,"lng":null,"options":[]}]}],"plan_b":[],"prep":[{"when":"","what":""}],"packing":[""]}`;
 
+  let blogOf = {}; // 시군구 코드 → 블로그 요약 (일정 짤 때만)
   function context(st, picks, day) {
     const n = nightsOf(st.when);
     return {
@@ -350,6 +352,7 @@ JSON 하나만 답해:
         ...(c.weather && c.weather.sunset ? { "일몰": c.weather.sunset } : {}),
         "갈 만한 곳": c.spots.slice(0, 10).map(({ title, kind, addr, intro, lat, lng }) => ({ title, kind, addr, ...(intro ? { intro } : {}), lat, lng })),
         "숙소": c.stays.slice(0, 6).map(({ title, kind, addr, lat, lng }) => ({ title, kind, addr, lat, lng })),
+        ...(blogOf[c.code] && (blogOf[c.code].eat.length || blogOf[c.code].see.length) ? { "다녀온 사람들 블로그": { "맛집": blogOf[c.code].eat, "볼거리": blogOf[c.code].see, "팁": blogOf[c.code].tips, "아쉬운 점": blogOf[c.code].warn } } : {}),
       })),
     };
   }
@@ -610,7 +613,10 @@ JSON 하나만 답해:
     busy = true; errMsg = "";
     let n = 0;
     busyMsg = t("관광공사 장소·숙소·날씨·물때를 모으는 중이에요… ({n}/{total})", { n, total: picks.length }); render();
-    await Promise.all(picks.map((c) => enrich(c, st, day, () => { n++; busyMsg = t("관광공사 장소·숙소·날씨·물때를 모으는 중이에요… ({n}/{total})", { n, total: picks.length }); render(); })));
+    // 장소·날씨를 모으는 동안 다녀온 사람들 블로그 요약도 같이 받아 일정에 넘겨요 (실패하면 없이)
+    blogOf = {};
+    await Promise.all(picks.map((c) => enrich(c, st, day, () => { n++; busyMsg = t("관광공사 장소·숙소·날씨·물때를 모으는 중이에요… ({n}/{total})", { n, total: picks.length }); render(); }))
+      .concat(window.ZBLOG ? picks.map((c) => ZBLOG.eats(ZBLOG.regionQuery(c.sido, c.name)).then((b) => { if (b) blogOf[c.code] = b; }).catch(() => {})) : []));
     const gen = ++aiGen;
     aiStart = Date.now(); render();
     clearInterval(aiTimer);
