@@ -10229,6 +10229,26 @@
   "田野·草原·芒草平原",
   "野原・草原・ススキ野"
  ],
+ "내 주말이 지도에 칠해져요": [
+  "and your weekends get painted on the map",
+  "你的周末就会涂满地图",
+  "週末が地図に塗られていきます"
+ ],
+ "켜 두기만 하면 내 주말이 지도에 칠해지는 여행 기록 앱": [
+  "Just leave it on and your weekends get painted on the map",
+  "只要开着，你的周末就会涂满地图的旅行记录应用",
+  "オンにしておくだけで週末が地図に塗られていく旅の記録アプリ"
+ ],
+ "켜 두기만 하면 내 주말이 지도에 칠해지는 여행 기록 앱. 날씨·물때·가기 좋은 곳까지 한 화면에.": [
+  "Just leave it on and your weekends get painted on the map. Weather, tides and good places to go, all on one screen.",
+  "只要开着，你的周末就会涂满地图。天气、潮汐和适合去的地方，一屏看完。",
+  "オンにしておくだけで週末が地図に塗られていく旅の記録アプリ。天気・潮・行きやすい場所まで一画面で。"
+ ],
+ "바람소리는 다닌 길과 머문 곳을 알아서 기록하고, 가 본 시군구를 지도에 하나씩 칠해 주는 여행 앱이에요. 주말 전엔 날씨·물때·가기 좋은 곳까지 한 번에 봐요.": [
+  "BaramSori records the roads you take and the places you stay, and paints each district you visit on the map. Before the weekend, check weather, tides and good places to go in one view.",
+  "风声会自动记录你走过的路和停留的地方，并把去过的市郡区一个个涂在地图上。周末前，天气、潮汐和适合去的地方一次看完。",
+  "バラムソリは歩いた道と滞在した場所を自動で記録し、訪れた市郡区を地図に一つずつ塗っていく旅のアプリです。週末の前には天気・潮・行きやすい場所までまとめて見られます。"
+ ],
  "블로그": [
   "Blogs",
   "博客",
