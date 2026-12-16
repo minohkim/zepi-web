@@ -483,6 +483,19 @@ JSON 하나만 답해:
     h += '<div class="planbar"><span>' + esc(st.wants.length ? t("{n}개 골랐어요", { n: st.wants.length }) : t("하나 이상 골라 주세요")) + '</span><button class="btn primary" type="button" data-act="rank"' + (st.wants.length ? "" : " disabled") + ">" + esc(t("어디로 갈지 추천받기")) + "</button></div>";
     return h;
   }
+  // ---------- 다녀온 사람들 블로그 (js/blog.js 와 같이) ----------
+  let pblog = null; // { code, q } — 열어 둔 곳
+  const candOf = (code) => (st.cands || []).find((c) => c.code === code);
+  function pblogBody() { return pblog ? ZBLOG.body(pblog.q, { code: pblog.code }) : ZBLOG.body(""); }
+  function pblogRedraw() { const el = $("pblogBody"); if (el) el.innerHTML = pblogBody(); }
+  function pblogOpen(code) {
+    const c = candOf(code);
+    if (!c || (pblog && pblog.code === code)) { pblog = null; return; }
+    pblog = { code, q: ZBLOG.regionQuery(c.sido, c.name) };
+    ZBLOG.baek();
+    ZBLOG.load(pblog.q, pblogRedraw);
+  }
+  const pblogPanel = () => '<div class="blogbox"><div class="ctitle2">📝 ' + esc(t("다녀온 사람들 블로그")) + " · " + esc(pblog.q) + '</div><div id="pblogBody">' + pblogBody() + "</div></div>";
   // '어디로': 늘어놓지 않고 1~2곳만 크게. 나머지는 접어 두고, 한 번 누르면 그곳으로 바로 일정 짜기 (QA 11-26 UX⑧)
   function candHtml(c, top) {
     const on = st.picks.includes(c.code);
@@ -490,7 +503,9 @@ JSON 하나만 답해:
       '<div class="chips">' + (c.why.length ? c.why : ["가 볼 만해요"]).map((w) => '<span class="pill">' + esc(reason(w)) + "</span>").join("") + (c.sea ? '<span class="pill">🌊 ' + esc(tOpt(c.sea)) + "</span>" : "") + "</div>" +
       '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">' +
       (top ? '<button class="btn primary" type="button" data-only="' + c.code + '">' + esc(t("이곳으로 일정 짜기")) + "</button>" : "") +
-      '<button class="btn' + (on ? " primary" : "") + '" type="button" data-pick="' + c.code + '">' + esc(on ? t("담았어요 ✓") : t("같이 담기")) + '</button><a class="btn" href="' + naverSearch(c.full + " 가볼만한곳") + '" ' + ext + ">" + esc(t("둘러보기")) + "</a></div></article>";
+      '<button class="btn' + (on ? " primary" : "") + '" type="button" data-pick="' + c.code + '">' + esc(on ? t("담았어요 ✓") : t("같이 담기")) + '</button>' +
+      '<button class="btn" type="button" data-pblog="' + c.code + '" aria-pressed="' + !!(pblog && pblog.code === c.code) + '">📝 ' + esc(t("블로그")) + '</button><a class="btn" href="' + naverSearch(c.full + " 가볼만한곳") + '" ' + ext + ">" + esc(t("둘러보기")) + "</a></div>" +
+      (pblog && pblog.code === c.code ? pblogPanel() : "") + "</article>";
   }
   function viewRegions() {
     const top = st.cands.slice(0, 2), rest = st.cands.slice(2);
@@ -531,6 +546,13 @@ JSON 하나만 답해:
     if (p.plan_b && p.plan_b.length) h += '<article class="card2"><h2>☔ ' + esc(t("비 오면")) + '</h2><ol class="plist">' + p.plan_b.map((it, i) => itemHtml(it, "b" + i, doneSet)).join("") + "</ol></article>";
     if (p.prep && p.prep.length) h += '<article class="card2"><h2>' + esc(t("출발 전에")) + "</h2>" + p.prep.map((x, i) => { const id = "prep" + i; const w = typeof x === "string" ? { when: "", what: x } : x; return '<label class="chk"><input type="checkbox" data-done="' + id + '"' + (doneSet.has(id) ? " checked" : "") + "> " + (w.when ? "<b>" + esc(w.when) + "</b> " : "") + esc(w.what) + "</label>"; }).join("") + "</article>";
     if (p.packing && p.packing.length) h += '<article class="card2"><h2>' + esc(t("챙길 것")) + "</h2>" + p.packing.filter(Boolean).map((x, i) => { const id = "pack" + i; return '<label class="chk"><input type="checkbox" data-done="' + id + '"' + (doneSet.has(id) ? " checked" : "") + "> " + esc(x) + "</label>"; }).join("") + "</article>";
+    // 담은 곳의 블로그
+    const picked = st.picks.map(candOf).filter(Boolean);
+    if (picked.length) {
+      h += '<article class="card2"><h2>📝 ' + esc(t("다녀온 사람들 블로그")) + '</h2><div class="chips" role="group" aria-label="' + esc(t("블로그 볼 곳")) + '">' +
+        picked.map((c) => { const on = !!(pblog && pblog.code === c.code); return '<button type="button" data-pblog="' + c.code + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : "") + ">" + esc(c.name) + "</button>"; }).join("") + "</div>" +
+        (pblog && picked.some((c) => c.code === pblog.code) ? '<div id="pblogBody">' + pblogBody() + "</div>" : '<div class="muted">' + esc(t("장소를 누르면 다녀온 사람들 글을 모아 보여 줘요.")) + "</div>") + "</article>";
+    }
     h += "</div></div>";
     h += '<div class="planbar"><button class="btn" type="button" data-act="new">' + esc(t("새 여행 만들기")) + '</button><button class="btn" type="button" data-act="remake">' + esc(t("같은 곳으로 다시 짜기")) + "</button></div>";
     return h;
@@ -695,7 +717,12 @@ JSON 하나만 답해:
     if (d.only) { st.picks = [d.only]; save(); return doMake(); }
     if (d.pick) { const i = st.picks.indexOf(d.pick); i >= 0 ? st.picks.splice(i, 1) : st.picks.length < 3 && st.picks.push(d.pick); save(); render(); return; }
     if (d.day) { st.day = +d.day; save(); render(); return; }
-    if (d.login !== undefined) { ZAPP.openLogin(); return; }
+    if (d.login !== undefined || d.blogLogin !== undefined) { ZAPP.openLogin(); return; }
+    if (d.pblog) {
+      pblogOpen(d.pblog); render();
+      const f = root.querySelector('[data-pblog="' + d.pblog + '"]'); if (f) f.focus();
+      return;
+    }
     if (d.act === "rank") { st.roll = 0; return doRank(); }
     if (d.act === "reroll") { st.roll = (st.roll || 0) + 1; return doRank(); }
     if (d.act === "remake" && st.plan && st.plan.fromPhone) { errMsg = t("폰 앱에서 짠 일정은 폰 앱에서 다시 짜 주세요."); render(); return; } // 웹의 옛 후보로 폰 일정을 덮지 않게 (QA 11-23)
