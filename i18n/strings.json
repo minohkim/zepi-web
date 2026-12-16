@@ -10263,5 +10263,60 @@
   "Designated a century-old shop by the SME ministry (run for over 30 years)",
   "韩国中小企业部认定的百年老店（经营30年以上）",
   "中小ベンチャー企業部指定の百年店（30年以上続く老舗）"
+ ],
+ "여러 글에서 꼽힌 곳": [
+  "Picked in several posts",
+  "多篇文章都提到的地方",
+  "複数の記事で挙がった場所"
+ ],
+ "글에 나온 곳": [
+  "Places in the posts",
+  "文章里提到的地方",
+  "記事に出てきた場所"
+ ],
+ "가고 싶은 곳에 담기": [
+  "Save to Want to go",
+  "收进想去的地方",
+  "行きたい場所に追加"
+ ],
+ "장소를 찾는 중이에요…": [
+  "Finding places…",
+  "正在找地点…",
+  "場所を探しています…"
+ ],
+ "블로그 {n}곳에서 꼽음": [
+  "Picked in {n} blog posts",
+  "{n}篇博客提到",
+  "ブログ{n}件で紹介"
+ ],
+ "{n}곳을 장소 메모 '가고 싶은 곳'에 담았어요. 폰에는 다음에 앱을 열 때 들어가요.": [
+  "Saved {n} places to Want to go in your place notes. Your phone gets them next time you open the app.",
+  "已把{n}个地方收进地点备忘的“想去的地方”。下次打开手机应用时会同步。",
+  "{n}か所を場所メモの「行きたい場所」に追加しました。スマホには次にアプリを開いたときに入ります。"
+ ],
+ "담을 곳을 지도에서 찾지 못했어요.": [
+  "Couldn't find these places on the map.",
+  "在地图上没找到这些地方。",
+  "地図で場所が見つかりませんでした。"
+ ],
+ "못 찾은 곳: {x}": [
+  "Not found: {x}",
+  "没找到：{x}",
+  "見つからない場所：{x}"
+ ],
+ "담지 못했어요.": [
+  "Couldn't save.",
+  "没能收藏。",
+  "追加できませんでした。"
+ ],
+ "로그인하고 내 기록을 불러온 뒤에 담을 수 있어요.": [
+  "Sign in and load your records first.",
+  "请先登录并加载你的记录。",
+  "ログインして記録を読み込んでから追加できます。"
+ ],
+ "블로그 보기": [
+  "See blogs",
+  "看博客",
+  "ブログを見る"
  ]
 }
