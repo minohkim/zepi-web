@@ -138,7 +138,7 @@
       const found = [], miss = [];
       await Promise.all(P.map(async (x) => {
         const c = await locate(base, x.name);
-        if (c) found.push({ name: x.name, lat: c.lat, lng: c.lng, memo: t("블로그 {n}곳에서 꼽음", { n: x.n }) }); else miss.push(x.name);
+        if (c) found.push({ name: x.name, lat: c.lat, lng: c.lng, memo: "블로그 " + x.n + "곳에서 꼽음" /* 메모는 한국어 그대로 (앱과 같이) */ }); else miss.push(x.name);
       }));
       const n = found.length ? await ZAPP.addWant(found) : 0;
       d.wantMsg = (n ? t("{n}곳을 장소 메모 '가고 싶은 곳'에 담았어요. 폰에는 다음에 앱을 열 때 들어가요.", { n }) : t("담을 곳을 지도에서 찾지 못했어요.")) +
