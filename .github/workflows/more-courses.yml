@@ -65,6 +65,21 @@ jobs:
                   print(f"두루누비 page {page}: 누적 {len(got)} / 전체 {total}", flush=True)
                   if page * 20 >= total or page > 150: break
                   page += 1; time.sleep(1)
+              # 전체 목록에 빠지는 코스가 있어요 (12-19: 남파랑길 90개 중 48개만) → 길 이름으로 한 번 더
+              ids = {c["id"] for c in got}
+              for nm in ["남파랑길", "해파랑길", "서해랑길", "DMZ 평화의 길", "평화누리길", "남해바래길"]:
+                  pg, tot = 1, None
+                  while True:
+                      j = call({"mode": "durunubi", "page": pg, "rows": 20, "name": nm})
+                      if j.get("error"): print(nm, "오류:", j["error"][:200]); break
+                      tot = j.get("total") or 0
+                      new = [c for c in j.get("courses", []) if c["id"] not in ids]
+                      for c in new: ids.add(c["id"])
+                      got += new
+                      print(f"  {nm} page {pg}: 전체 {tot}, 새로 {len(new)}", flush=True)
+                      if pg * 20 >= tot or pg > 20: break
+                      pg += 1; time.sleep(1)
+              print("두루누비 합계", len(got))
               if len(got) >= max(50, len(duru) * 0.8): duru = got
               else: print("두루누비가 너무 적어 예전 것 유지", len(got))
           allc, seen = [], set()
