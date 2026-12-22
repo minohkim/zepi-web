@@ -1,61 +1,53 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-22",
- "from": "2026-12-22",
- "to": "2026-12-28",
+ "updated": "2026-12-23",
+ "from": "2026-12-23",
+ "to": "2026-12-29",
  "trends": [
   {
+   "emoji": "🥶",
+   "title": "성탄 뒤 강추위",
+   "line": "26일 아침 서울 영하 8도, 27일엔 영하 10도까지 내려가요",
+   "link": "https://www.khan.co.kr/article/202612211639011/",
+   "source": "경향신문 · 12/21"
+  },
+  {
    "emoji": "🛷",
-   "title": "한강 눈썰매장 연기",
-   "line": "포근한 날씨에 인공눈이 모자라 뚝섬·여의도는 31일 열어요",
-   "link": "https://www.fnewstv.com/news/newsview.php?ncode=1065598503443437",
-   "source": "파이낸셜경제 · 12/21"
-  },
-  {
-   "emoji": "❄️",
-   "title": "무료 눈썰매장 개장",
-   "line": "동대문 장안1수변공원은 29일 열고 입장·썰매 모두 무료예요",
-   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3787966",
-   "source": "국제뉴스 · 12/21"
-  },
-  {
-   "emoji": "🐟",
-   "title": "평창송어축제 연기",
-   "line": "오대천이 얼지 않아 개막을 1월 8일로 한 주 미뤘어요",
-   "link": "https://go.seoul.co.kr/news/newsView.php?id=20261217018012",
-   "source": "서울신문 · 12/17"
-  },
-  {
-   "emoji": "🎣",
-   "title": "산천어축제 1월 9일",
-   "line": "화천천 결빙을 위해 유량을 조절하며 개막을 준비해요",
-   "link": "https://korean-vibe.com/article/179565407610976",
-   "source": "K-VIBE · 12/16"
-  },
-  {
-   "emoji": "🏨",
-   "title": "명동 호텔 성탄 만실",
-   "line": "롯데시티호텔 명동 24~26일 객실 점유율이 90%를 넘었어요",
-   "link": "https://www.ziksir.com/news/articleView.html?idxno=157558",
-   "source": "직썰 · 12/19"
+   "title": "한강 눈썰매장 31일",
+   "line": "인공눈 만들기가 더뎌 뚝섬·여의도 개장을 한 주 미뤘어요",
+   "link": "https://www.nc.press/news/articleView.html?idxno=633822",
+   "source": "뉴스컬처 · 12/22"
   },
   {
    "emoji": "🎆",
-   "title": "대천 겨울바다축제",
-   "line": "24~27일 보령 머드광장, 26일 밤 9시엔 불꽃쇼가 열려요",
-   "link": "https://www.khan.co.kr/article/202612171003001/",
-   "source": "경향신문 · 12/17"
+   "title": "주문진 도깨비 불꽃",
+   "line": "강릉 해맞이가 주문진까지 넓어져 1일 0시 불꽃놀이가 열려요",
+   "link": "https://www.kwnews.co.kr/article/20261222500281",
+   "source": "강원일보 · 12/22"
+  },
+  {
+   "emoji": "🚡",
+   "title": "곤돌라 타고 해돋이",
+   "line": "1일 임진각 평화곤돌라로 민통선에서 첫해를 봐요, 왕복 6천원",
+   "link": "https://www.m-i.kr/news/articleView.html?idxno=2032193",
+   "source": "매일일보 · 12/17"
+  },
+  {
+   "emoji": "🌅",
+   "title": "땅끝 해넘이·해맞이",
+   "line": "해남 땅끝마을에서 31일부터 공연·불꽃쇼·해맞이가 열려요",
+   "link": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2422651",
+   "source": "웹이코노미 · 12/18"
+  },
+  {
+   "emoji": "🎣",
+   "title": "꽁꽁축제 실내 대비",
+   "line": "얼음이 안 얼 경우를 대비해 홍천강 실내 낚시터를 늘려요",
+   "link": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008894708",
+   "source": "SBS · 12/16"
   }
  ],
  "acts": [
-  {
-   "emoji": "🥣",
-   "title": "동지 팥죽 먹기",
-   "why": "오늘은 밤이 가장 긴 동지예요",
-   "sido": "",
-   "q": "동지 팥죽",
-   "indoor": true
-  },
   {
    "emoji": "🎄",
    "title": "트리 명소 걷기",
@@ -65,35 +57,35 @@
    "indoor": false
   },
   {
-   "emoji": "⛸️",
-   "title": "야외 스케이트장 가기",
-   "why": "포근해도 빙판 위에선 씽씽 달려요",
+   "emoji": "🐠",
+   "title": "아쿠아리움 나들이",
+   "why": "강추위 오는 주말엔 실내가 딱이에요",
    "sido": "",
-   "q": "야외 스케이트장",
-   "indoor": false
+   "q": "아쿠아리움",
+   "indoor": true
   },
   {
    "emoji": "♨️",
    "title": "온천에서 몸 녹이기",
-   "why": "찬 바람 맞은 몸을 뜨끈하게 녹여요",
+   "why": "영하 10도 한파엔 뜨끈한 물이 최고예요",
    "sido": "",
    "q": "온천 여행지",
    "indoor": true
   },
   {
-   "emoji": "🌇",
-   "title": "해넘이 명소 고르기",
-   "why": "31일 마지막 노을 볼 곳을 골라요",
+   "emoji": "⛷️",
+   "title": "스키장 슬로프 타기",
+   "why": "추워진 주말, 하얀 슬로프를 달려요",
    "sido": "",
-   "q": "해넘이 명소",
+   "q": "스키장 개장",
    "indoor": false
   },
   {
-   "emoji": "🦀",
-   "title": "제철 대게 맛보기",
-   "why": "겨울 대게는 살이 꽉 차 달큰해요",
+   "emoji": "🐟",
+   "title": "제철 방어 맛보기",
+   "why": "겨울 방어는 기름이 올라 고소해요",
    "sido": "",
-   "q": "대게 제철",
+   "q": "방어 제철",
    "indoor": true
   },
   {
@@ -105,11 +97,19 @@
    "indoor": true
   },
   {
-   "emoji": "🌌",
-   "title": "겨울 별자리 찾기",
-   "why": "동지 긴 밤, 오리온자리를 찾아봐요",
+   "emoji": "🎬",
+   "title": "크리스마스 영화 보기",
+   "why": "성탄 밤엔 따뜻한 영화 한 편 어때요",
    "sido": "",
-   "q": "겨울 별자리 오리온자리",
+   "q": "크리스마스 영화 추천",
+   "indoor": true
+  },
+  {
+   "emoji": "🌅",
+   "title": "해돋이 명소 정하기",
+   "why": "새해 첫해 볼 곳을 미리 골라요",
+   "sido": "",
+   "q": "해돋이 명소",
    "indoor": false
   },
   {
@@ -145,11 +145,11 @@
    "indoor": false
   },
   {
-   "emoji": "🚃",
-   "title": "월미 바다열차 타기",
-   "why": "겨울 인천 바다를 높이서 내려다봐요",
+   "emoji": "🥟",
+   "title": "인천 차이나타운 산책",
+   "why": "따끈한 간식 들고 골목을 걸어요",
    "sido": "인천",
-   "q": "월미바다열차",
+   "q": "인천 차이나타운",
    "indoor": false
   },
   {
@@ -161,12 +161,12 @@
    "indoor": false
   },
   {
-   "emoji": "♨️",
-   "title": "유성온천 족욕체험장",
-   "why": "따끈한 온천물에 언 발을 녹여요",
+   "emoji": "🌴",
+   "title": "한밭수목원 열대식물원",
+   "why": "추운 날 초록 온실에서 쉬어 가요",
    "sido": "대전",
-   "q": "유성온천 족욕체험장",
-   "indoor": false
+   "q": "한밭수목원 열대식물원",
+   "indoor": true
   },
   {
    "emoji": "🌄",
@@ -193,11 +193,11 @@
    "indoor": false
   },
   {
-   "emoji": "🏯",
-   "title": "수원화성 겨울 야경",
-   "why": "불 밝힌 성곽길을 따라 걸어요",
+   "emoji": "🚡",
+   "title": "임진각 평화곤돌라",
+   "why": "임진강 위를 건너 민통선을 봐요",
    "sido": "경기",
-   "q": "수원화성 야경",
+   "q": "임진각 평화곤돌라",
    "indoor": false
   },
   {
@@ -227,7 +227,7 @@
   {
    "emoji": "🏔️",
    "title": "덕유산 곤돌라 상고대",
-   "why": "곤돌라 타고 하얀 산마루에 올라요",
+   "why": "한파에 하얀 상고대를 만나러 가요",
    "sido": "전북",
    "q": "덕유산 곤돌라 상고대",
    "indoor": false
@@ -241,6 +241,14 @@
    "indoor": false
   },
   {
+   "emoji": "🌇",
+   "title": "해남 땅끝마을",
+   "why": "31일 해넘이·해맞이 축제가 열려요",
+   "sido": "전남",
+   "q": "땅끝마을 해넘이",
+   "indoor": false
+  },
+  {
    "emoji": "🎅",
    "title": "분천 산타마을",
    "why": "27일까지 핀란드 산타가 찾아와요",
@@ -249,27 +257,19 @@
    "indoor": false
   },
   {
-   "emoji": "🌬️",
-   "title": "거제 바람의 언덕",
-   "why": "탁 트인 겨울 바다를 내려다봐요",
+   "emoji": "🚠",
+   "title": "통영 케이블카",
+   "why": "한려수도 겨울 바다를 내려다봐요",
    "sido": "경남",
-   "q": "거제 바람의 언덕",
+   "q": "통영 케이블카",
    "indoor": false
   },
   {
-   "emoji": "🎄",
-   "title": "서귀포 비치크리스마스",
-   "why": "24일까지 자구리공원이 성탄빛이에요",
+   "emoji": "❄️",
+   "title": "1100고지 설경",
+   "why": "한파가 오면 하얀 눈꽃이 피어요",
    "sido": "제주",
-   "q": "제주 비치크리스마스 자구리",
-   "indoor": false
-  },
-  {
-   "emoji": "🌺",
-   "title": "위미 동백군락지",
-   "why": "붉은 겨울 동백이 피기 시작해요",
-   "sido": "제주",
-   "q": "위미 동백군락지",
+   "q": "1100고지 설경",
    "indoor": false
   }
  ]
