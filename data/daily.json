@@ -1,75 +1,83 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-25",
- "from": "2026-12-25",
- "to": "2026-12-31",
+ "updated": "2026-12-26",
+ "from": "2026-12-26",
+ "to": "2027-01-01",
  "trends": [
   {
-   "emoji": "🏨",
-   "title": "연말 호텔 거의 만실",
-   "line": "31일~1일 설악·광안리 켄싱턴 예약률이 98% 넘었어요",
-   "link": "https://news.nate.com/view/20261220n01354",
-   "source": "연합뉴스 · 12/20"
-  },
-  {
-   "emoji": "🌄",
-   "title": "첫해 간절곶 7:31",
-   "line": "2027년 첫 해는 육지에선 울산 간절곶에서 가장 먼저 떠요",
-   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3792134",
-   "source": "국제뉴스 · 12/24"
+   "emoji": "🥶",
+   "title": "주말 체감 영하 20도",
+   "line": "26~27일 아침 영하 16도, 28일부터 조금 풀려요",
+   "link": "https://kmib.co.kr/article/20261225500449",
+   "source": "국민일보 · 12/25"
   },
   {
    "emoji": "🎆",
-   "title": "향일암 일출제 불꽃쇼",
-   "line": "31일 밤 제야 타종, 1일 자정 불꽃쇼, 7시 36분 일출이에요",
-   "link": "https://www.greened.kr/news/articleView.html?idxno=358312",
-   "source": "녹색경제신문 · 12/22"
+   "title": "주문진 새해 불꽃",
+   "line": "강릉 해맞이에 주문진이 더해져 1일 0시 불꽃이 20분 터져요",
+   "link": "https://www.dtoday.co.kr/news/articleView.html?idxno=812261",
+   "source": "일간투데이 · 12/22"
   },
   {
-   "emoji": "🏮",
-   "title": "화천 선등거리 점등",
-   "line": "26일 저녁 6시 점등, 실내얼음조각광장은 첫날 무료예요",
-   "link": "https://www.kwnews.co.kr/article/20261222500514",
-   "source": "강원일보 · 12/22"
+   "emoji": "🐟",
+   "title": "산천어축제 1/9 개막",
+   "line": "화천산천어축제가 1월 9일부터 31일까지 23일간 열려요",
+   "link": "https://www.kukinews.com/article/view/kuk202612240075",
+   "source": "쿠키뉴스 · 12/24"
   },
   {
-   "emoji": "🌨️",
-   "title": "성탄 서해안 눈",
-   "line": "25일 오후 전라 서해안에 3~8cm 눈, 26일 아침 영하 16도예요",
-   "link": "https://www.topstarnews.net/news/articleView.html?idxno=16308059",
-   "source": "톱스타뉴스 · 12/23"
+   "emoji": "🎣",
+   "title": "평창송어축제 1/8로",
+   "line": "포근한 날씨로 얼음이 늦어 개막을 1일에서 8일로 미뤘어요",
+   "link": "https://go.seoul.co.kr/news/newsView.php?id=20261217018012",
+   "source": "서울신문 · 12/17"
   },
   {
-   "emoji": "☃️",
-   "title": "태백산 눈축제 1/30",
-   "line": "제34회 태백산 눈축제가 1월 30일부터 11일간 열려요",
-   "link": "https://www.reporternside.com/news/articleView.html?idxno=442446",
-   "source": "엔사이드 · 12/24"
+   "emoji": "⛸️",
+   "title": "서울광장 스케이트장",
+   "line": "18일 개장해 2월 9일까지 54일간, 이용료는 1000원이에요",
+   "link": "https://mbiz.heraldcorp.com/article/10977104",
+   "source": "헤럴드경제 · 12/22"
+  },
+  {
+   "emoji": "⛷️",
+   "title": "원주 스키장 개장",
+   "line": "24일 초급 슬로프부터 열고, 눈썰매장은 25일 문 열었어요",
+   "link": "https://www.kado.net/news/articleView.html?idxno=2093438",
+   "source": "강원도민일보 · 12/23"
   }
  ],
  "acts": [
   {
    "emoji": "♨️",
    "title": "온천에서 몸 녹이기",
-   "why": "영하 16도 주말엔 뜨끈한 물이 최고예요",
+   "why": "체감 영하 20도 주말엔 온천이 최고예요",
    "sido": "",
    "q": "온천 여행지",
    "indoor": true
   },
   {
+   "emoji": "🧖",
+   "title": "찜질방 뜨끈하게",
+   "why": "한파엔 뜨끈한 찜질방에서 쉬어요",
+   "sido": "",
+   "q": "찜질방 추천",
+   "indoor": true
+  },
+  {
    "emoji": "⛷️",
    "title": "스키장 슬로프 타기",
-   "why": "눈 온 연휴, 하얀 슬로프를 달려요",
+   "why": "한파에 눈이 단단해 타기 좋아요",
    "sido": "",
    "q": "스키장 개장",
    "indoor": false
   },
   {
-   "emoji": "🛷",
-   "title": "눈썰매장 가기",
-   "why": "겨울방학 시작, 아이와 썰매 타요",
+   "emoji": "⛸️",
+   "title": "야외 스케이트장",
+   "why": "겨울방학, 빙판 위를 달려 봐요",
    "sido": "",
-   "q": "눈썰매장",
+   "q": "야외 스케이트장",
    "indoor": false
   },
   {
@@ -90,26 +98,18 @@
   },
   {
    "emoji": "🐟",
-   "title": "제철 과메기 맛보기",
-   "why": "찬바람에 꾸덕하게 마른 겨울 별미예요",
+   "title": "제철 방어회 맛보기",
+   "why": "살 오른 겨울 대방어 제철이에요",
    "sido": "",
-   "q": "과메기 제철",
+   "q": "대방어 제철",
    "indoor": true
   },
   {
-   "emoji": "🐧",
-   "title": "아쿠아리움 실내 나들이",
-   "why": "한파 주말엔 따뜻한 실내가 좋아요",
+   "emoji": "🖼️",
+   "title": "겨울 전시 보러 가기",
+   "why": "추운 날엔 따뜻한 전시장이 좋아요",
    "sido": "",
-   "q": "아쿠아리움",
-   "indoor": true
-  },
-  {
-   "emoji": "🎤",
-   "title": "연말 공연 보러 가기",
-   "why": "한 해 마무리는 공연장에서 해요",
-   "sido": "",
-   "q": "연말 공연",
+   "q": "겨울 전시 추천",
    "indoor": true
   },
   {
@@ -121,11 +121,11 @@
    "indoor": false
   },
   {
-   "emoji": "🌄",
-   "title": "하늘공원 해맞이",
-   "why": "1일 아침 6시 반부터 해맞이 축제예요",
+   "emoji": "⛸️",
+   "title": "서울광장 스케이트장",
+   "why": "천 원으로 도심 빙판을 달려요",
    "sido": "서울",
-   "q": "하늘공원 해맞이축제",
+   "q": "서울광장 스케이트장",
    "indoor": false
   },
   {
@@ -137,11 +137,11 @@
    "indoor": false
   },
   {
-   "emoji": "✨",
-   "title": "수성못 수성빛예술제",
-   "why": "수성못이 밤마다 빛으로 물들어요",
+   "emoji": "🌃",
+   "title": "앞산 전망대 야경",
+   "why": "대구 시내 겨울 야경이 한눈에 보여요",
    "sido": "대구",
-   "q": "수성빛예술제",
+   "q": "앞산전망대 야경",
    "indoor": false
   },
   {
@@ -153,11 +153,11 @@
    "indoor": false
   },
   {
-   "emoji": "🎪",
-   "title": "ACC 윈터 페스타",
-   "why": "27일까지 아시아문화광장에서 열려요",
+   "emoji": "🏔️",
+   "title": "무등산 설경",
+   "why": "한파에 서석대 눈꽃이 피어나요",
    "sido": "광주",
-   "q": "ACC 윈터 페스타",
+   "q": "무등산 설경",
    "indoor": false
   },
   {
@@ -193,27 +193,27 @@
    "indoor": false
   },
   {
-   "emoji": "🎇",
-   "title": "에버랜드 크리스마스 불꽃",
-   "why": "12월 말까지 밤 불꽃쇼가 열려요",
+   "emoji": "🌫️",
+   "title": "두물머리 겨울 풍경",
+   "why": "한파 아침 강 위로 물안개가 피어요",
    "sido": "경기",
-   "q": "에버랜드 크리스마스 불꽃쇼",
+   "q": "두물머리 물안개",
    "indoor": false
   },
   {
    "emoji": "🧊",
    "title": "화천 실내얼음조각광장",
-   "why": "26일 개장, 첫날은 무료예요",
+   "why": "26일 개장, 얼음 조각을 실내에서 봐요",
    "sido": "강원",
    "q": "화천 실내얼음조각광장",
-   "indoor": false
+   "indoor": true
   },
   {
-   "emoji": "🌅",
-   "title": "정동진 해돋이",
-   "why": "1일 7시 39분 첫해가 떠요",
+   "emoji": "🎆",
+   "title": "주문진 새해 불꽃놀이",
+   "why": "1일 0시부터 20분간 불꽃이 터져요",
    "sido": "강원",
-   "q": "정동진 해돋이",
+   "q": "주문진 해맞이 불꽃놀이",
    "indoor": false
   },
   {
@@ -225,11 +225,11 @@
    "indoor": true
   },
   {
-   "emoji": "🎆",
-   "title": "대천 겨울바다사랑축제",
-   "why": "27일까지, 26일 밤엔 불꽃쇼예요",
+   "emoji": "🌇",
+   "title": "간월암 해넘이",
+   "why": "물 위 암자 뒤로 해가 저물어요",
    "sido": "충남",
-   "q": "대천겨울바다사랑축제",
+   "q": "간월암 일몰",
    "indoor": false
   },
   {
@@ -249,11 +249,11 @@
    "indoor": false
   },
   {
-   "emoji": "🎅",
-   "title": "분천 산타마을",
-   "why": "27일까지 산타마을이 열려요",
+   "emoji": "✋",
+   "title": "호미곶 해맞이축전",
+   "why": "31일 오후 2시부터 차량이 통제돼요",
    "sido": "경북",
-   "q": "분천 산타마을",
+   "q": "호미곶 해맞이축전",
    "indoor": false
   },
   {
@@ -265,11 +265,11 @@
    "indoor": false
   },
   {
-   "emoji": "❄️",
-   "title": "1100고지 설경",
-   "why": "성탄 눈 소식에 눈꽃이 피어요",
+   "emoji": "🌄",
+   "title": "성산일출봉 해맞이",
+   "why": "제주에서 새해 첫해를 맞아요",
    "sido": "제주",
-   "q": "1100고지 설경",
+   "q": "성산일출봉 해맞이",
    "indoor": false
   }
  ]
