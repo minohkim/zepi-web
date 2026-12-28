@@ -1,50 +1,50 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-28",
- "from": "2026-12-28",
- "to": "2027-01-03",
+ "updated": "2026-12-29",
+ "from": "2026-12-29",
+ "to": "2027-01-04",
  "trends": [
   {
-   "emoji": "🌨️",
-   "title": "해돋이 날씨 흐림 우려",
-   "line": "31일 전국 눈·비 가능, 2일 서울 아침은 영하 12도예요",
-   "link": "https://www.seoul.co.kr/news/society/2026/12/27/20261227500078",
-   "source": "서울신문 · 12/27"
+   "emoji": "🌅",
+   "title": "새해 첫해 7시26분",
+   "line": "독도가 가장 먼저, 간절곶 7시31분·서울 7시47분이에요",
+   "link": "https://www.khan.co.kr/article/202612280945001/",
+   "source": "경향신문 · 12/28"
   },
   {
-   "emoji": "🎆",
-   "title": "주문진 첫 불꽃축제",
-   "line": "1일 0시부터 약 20분, 경포·정동진도 해맞이 행사해요",
-   "link": "https://www.ajunews.com/view/20261222110450698",
-   "source": "아주경제 · 12/22"
+   "emoji": "🏨",
+   "title": "해돋이도 호캉스로",
+   "line": "설악비치 98%·광안리 켄트 96% 넘게 예약됐어요",
+   "link": "https://www.hankyung.com/article/202612240704g",
+   "source": "한국경제 · 12/26"
   },
   {
-   "emoji": "🌄",
-   "title": "경북 AI 해맞이 명소",
-   "line": "호미곶·문무대왕릉 등 바다 일출 언급이 19.6% 늘었어요",
-   "link": "https://www.getnews.co.kr/news/articleView.html?idxno=891351",
-   "source": "글로벌경제신문 · 12/20"
+   "emoji": "🥶",
+   "title": "새해 첫날부터 한파",
+   "line": "31일 전국 비·눈 뒤 2일 서울 아침 영하 12도예요",
+   "link": "https://www.vegannews.co.kr/news/article.html?no=431975",
+   "source": "비건뉴스 · 12/28"
   },
   {
-   "emoji": "🏙️",
-   "title": "서울 해맞이 15곳",
-   "line": "인왕산·아차산·하늘공원 등 15곳에서 첫해를 맞아요",
-   "link": "https://thefestival.co.kr/news/all/4300",
-   "source": "더페스티벌 · 12/22"
+   "emoji": "🚗",
+   "title": "정동진 새 길 임시개통",
+   "line": "해맞이 때 정동삼거리~정동교 180m를 열어요",
+   "link": "https://www.reporternside.com/news/articleView.html?idxno=442417",
+   "source": "엔사이드 · 12/24"
   },
   {
-   "emoji": "🐟",
-   "title": "화천산천어축제 9일",
-   "line": "1월 9일부터 31일까지 23일간 화천천에서 열려요",
-   "link": "https://www.gwnews.org/news/articleView.html?idxno=273929",
-   "source": "강원신문 · 12/24"
+   "emoji": "🛷",
+   "title": "바래봉 썰매 1일 개장",
+   "line": "포근한 날씨 탓에 25일에서 1월 1일로 미뤘어요",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3791070",
+   "source": "국제뉴스 · 12/23"
   },
   {
-   "emoji": "❄️",
-   "title": "1월 겨울축제 총정리",
-   "line": "평창 송어·홍천강 꽁꽁축제가 1월 8일 문을 열어요",
-   "link": "https://www.gangneungnews.kr/news/articleView.html?idxno=71399",
-   "source": "강릉뉴스 · 12/26"
+   "emoji": "⛄",
+   "title": "태백산 눈축제 30일",
+   "line": "1월 30일부터 11일간 태백산국립공원에서 열려요",
+   "link": "https://www.reporternside.com/news/articleView.html?idxno=442446",
+   "source": "엔사이드 · 12/24"
   }
  ],
  "acts": [
@@ -57,33 +57,25 @@
    "indoor": false
   },
   {
-   "emoji": "🌇",
-   "title": "해넘이 명소 정하기",
-   "why": "31일 올해 마지막 해를 배웅해요",
-   "sido": "",
-   "q": "해넘이 명소",
-   "indoor": false
-  },
-  {
-   "emoji": "🏔️",
-   "title": "눈꽃 산행",
-   "why": "28일 눈 온 뒤 산마다 설경이 펼쳐져요",
-   "sido": "",
-   "q": "눈꽃 산행 추천",
-   "indoor": false
-  },
-  {
    "emoji": "🎆",
-   "title": "자정 불꽃놀이 보기",
-   "why": "새해 0시 불꽃으로 한 해를 열어요",
+   "title": "새해 카운트다운",
+   "why": "자정 불꽃과 타종으로 새해를 열어요",
    "sido": "",
-   "q": "새해 불꽃놀이",
+   "q": "새해 카운트다운 행사",
+   "indoor": false
+  },
+  {
+   "emoji": "🌠",
+   "title": "사분의자리 유성우",
+   "why": "4일 새벽 별똥별을 찾아봐요",
+   "sido": "",
+   "q": "사분의자리 유성우",
    "indoor": false
   },
   {
    "emoji": "♨️",
    "title": "온천에서 몸 녹이기",
-   "why": "새해 강추위엔 뜨끈한 온천이 좋아요",
+   "why": "새해 영하 12도 한파엔 온천이에요",
    "sido": "",
    "q": "온천 여행지",
    "indoor": true
@@ -97,6 +89,14 @@
    "indoor": false
   },
   {
+   "emoji": "⛷️",
+   "title": "스키장 가기",
+   "why": "추위가 이어져 설질이 좋은 때예요",
+   "sido": "",
+   "q": "스키장 추천",
+   "indoor": false
+  },
+  {
    "emoji": "🥣",
    "title": "새해 떡국 먹기",
    "why": "첫날 떡국 한 그릇으로 새해를 열어요",
@@ -105,11 +105,11 @@
    "indoor": true
   },
   {
-   "emoji": "🖼️",
-   "title": "미술관 겨울 전시",
-   "why": "한파엔 따뜻한 전시장으로 가요",
+   "emoji": "🐠",
+   "title": "아쿠아리움 가기",
+   "why": "눈·비 오는 31일엔 실내가 좋아요",
    "sido": "",
-   "q": "겨울 전시 추천",
+   "q": "아쿠아리움 추천",
    "indoor": true
   },
   {
@@ -121,19 +121,19 @@
    "indoor": false
   },
   {
-   "emoji": "⛰️",
-   "title": "아차산 해맞이",
-   "why": "한강 너머 떠오르는 첫해를 봐요",
+   "emoji": "⛸️",
+   "title": "서울광장 스케이트장",
+   "why": "도심 한복판에서 겨울 빙판을 타요",
    "sido": "서울",
-   "q": "아차산 해맞이",
+   "q": "서울광장 스케이트장",
    "indoor": false
   },
   {
-   "emoji": "🌊",
-   "title": "해동용궁사 일출",
-   "why": "바닷가 절에서 새해 소원을 빌어요",
+   "emoji": "🚁",
+   "title": "광안리 드론라이트쇼",
+   "why": "바다 위 밤하늘에 드론 쇼가 펼쳐져요",
    "sido": "부산",
-   "q": "해동용궁사 일출",
+   "q": "광안리 M드론라이트쇼",
    "indoor": false
   },
   {
@@ -145,12 +145,12 @@
    "indoor": false
   },
   {
-   "emoji": "🌇",
-   "title": "정서진 해넘이",
-   "why": "서쪽 끝에서 올해 마지막 해를 봐요",
+   "emoji": "🚃",
+   "title": "월미바다열차",
+   "why": "추운 날 창밖으로 인천 바다를 봐요",
    "sido": "인천",
-   "q": "정서진 해넘이",
-   "indoor": false
+   "q": "월미바다열차",
+   "indoor": true
   },
   {
    "emoji": "🏔️",
@@ -161,17 +161,17 @@
    "indoor": false
   },
   {
-   "emoji": "🌴",
-   "title": "한밭수목원 열대식물원",
-   "why": "추운 날 초록 온실을 걸어요",
+   "emoji": "🦶",
+   "title": "유성온천 족욕체험장",
+   "why": "따뜻한 족욕으로 언 발을 녹여요",
    "sido": "대전",
-   "q": "한밭수목원 열대식물원",
-   "indoor": true
+   "q": "유성온천 족욕체험장",
+   "indoor": false
   },
   {
    "emoji": "🌄",
    "title": "간절곶 첫 일출",
-   "why": "육지에서 가장 먼저 해가 떠요",
+   "why": "1일 7시 31분 육지 첫해가 떠요",
    "sido": "울산",
    "q": "간절곶 해맞이",
    "indoor": false
@@ -179,25 +179,17 @@
   {
    "emoji": "🌿",
    "title": "국립세종수목원 온실",
-   "why": "추운 날에도 사계절 온실은 따뜻해요",
+   "why": "한파에도 사계절 온실은 따뜻해요",
    "sido": "세종",
    "q": "국립세종수목원 사계절온실",
    "indoor": true
   },
   {
-   "emoji": "🏯",
-   "title": "수원화성 야경",
-   "why": "밤 성곽 조명이 수원천에 비쳐요",
+   "emoji": "🛷",
+   "title": "무봉산 눈썰매장",
+   "why": "1월 1일 문 열고 2월 9일까지 해요",
    "sido": "경기",
-   "q": "수원화성 야경",
-   "indoor": false
-  },
-  {
-   "emoji": "🌙",
-   "title": "곤지암 야간 스키",
-   "why": "밤 7시 이후 리프트가 할인돼요",
-   "sido": "경기",
-   "q": "곤지암 야간스키",
+   "q": "평택 무봉산 눈썰매장",
    "indoor": false
   },
   {
@@ -211,33 +203,41 @@
   {
    "emoji": "⏳",
    "title": "정동진 모래시계 해맞이",
-   "why": "모래시계 회전식과 첫해를 함께 봐요",
+   "why": "새 임시도로로 조금 덜 막혀요",
    "sido": "강원",
    "q": "정동진 해맞이",
    "indoor": false
   },
   {
-   "emoji": "🎇",
-   "title": "주문진 도깨비 불꽃",
-   "why": "올해 처음 열리는 자정 불꽃이에요",
+   "emoji": "🎢",
+   "title": "비발디 스노위랜드",
+   "why": "250m 튜브 썰매를 신나게 타요",
    "sido": "강원",
-   "q": "주문진 도깨비 불꽃축제",
+   "q": "비발디파크 스노위랜드",
    "indoor": false
   },
   {
-   "emoji": "🌇",
-   "title": "간월암 해넘이",
-   "why": "물 위 암자 뒤로 해가 저물어요",
+   "emoji": "🌉",
+   "title": "만천하스카이워크",
+   "why": "남한강 위에서 겨울 풍경을 봐요",
+   "sido": "충북",
+   "q": "단양 만천하스카이워크",
+   "indoor": false
+  },
+  {
+   "emoji": "🦢",
+   "title": "천수만 겨울 철새",
+   "why": "철새 떼가 모여드는 때예요",
    "sido": "충남",
-   "q": "간월암 일몰",
+   "q": "서산 천수만 철새",
    "indoor": false
   },
   {
-   "emoji": "🏔️",
-   "title": "덕유산 곤돌라 상고대",
-   "why": "추운 아침 하얀 상고대가 피어요",
+   "emoji": "🛷",
+   "title": "바래봉 눈썰매장",
+   "why": "1월 1일 개장, 회전 썰매가 새로 생겼어요",
    "sido": "전북",
-   "q": "덕유산 곤돌라 상고대",
+   "q": "남원 바래봉 눈썰매장",
    "indoor": false
   },
   {
@@ -265,11 +265,11 @@
    "indoor": false
   },
   {
-   "emoji": "🌋",
-   "title": "성산일출축제",
-   "why": "31일 자정 불꽃, 1일 해맞이 등반이에요",
+   "emoji": "❄️",
+   "title": "한라산 1100고지 설경",
+   "why": "눈 온 뒤 하얀 설경이 펼쳐져요",
    "sido": "제주",
-   "q": "성산일출축제",
+   "q": "1100고지 설경",
    "indoor": false
   }
  ]
