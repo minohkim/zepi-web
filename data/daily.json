@@ -1,50 +1,50 @@
 {
  "note": "바람소리 '요즘 여행'·'지금 바로' 주간 자료. Claude가 대화에서 최신 기사를 찾아 직접 썼어요 (API 안 씀). 서버 daily-feed가 매일 이 파일을 읽어요.",
- "updated": "2026-12-30",
- "from": "2026-12-30",
- "to": "2027-01-05",
+ "updated": "2026-12-31",
+ "from": "2026-12-31",
+ "to": "2027-01-06",
  "trends": [
   {
    "emoji": "🥶",
-   "title": "첫날 체감 영하19도",
-   "line": "31일 눈·비 뒤 서울 아침 영하 11도까지 내려가요",
-   "link": "https://www.segye.com/newsView/20261229508714",
-   "source": "세계일보 · 12/29"
+   "title": "새해 첫날 영하16도",
+   "line": "1일 아침 -16~-3도, 강원산지는 -15도 안팎이에요",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3797008",
+   "source": "국제뉴스 · 12/30"
   },
   {
-   "emoji": "🌊",
-   "title": "간절곶 해맞이 취소",
-   "line": "강풍·한파로 공연·불꽃쇼는 없고 안전관리만 해요",
-   "link": "https://go.seoul.co.kr/news/newsView.php?id=20261229500122",
-   "source": "서울신문 · 12/29"
+   "emoji": "🏨",
+   "title": "해돋이도 호캉스",
+   "line": "31일 설악비치 예약률 98%, 광안리도 96% 넘었어요",
+   "link": "https://www.hankyung.com/article/202612240704g",
+   "source": "한국경제 · 12/26"
   },
   {
-   "emoji": "🚧",
-   "title": "호미곶 축전도 취소",
-   "line": "31일 오후 2시~1일 오전 10시 차량을 막아요",
-   "link": "https://www.khan.co.kr/article/202612291909001",
-   "source": "경향신문 · 12/29"
-  },
-  {
-   "emoji": "🎇",
-   "title": "주문진 불꽃 첫선",
-   "line": "강릉은 1일 0시 도깨비 방파제에서 불꽃을 쏴요",
-   "link": "https://www.kwnews.co.kr/article/20261222500281",
-   "source": "강원일보 · 12/22"
+   "emoji": "🛷",
+   "title": "한강 눈썰매장 개장",
+   "line": "31일 뚝섬·여의도에서 열어 2월 14일까지 해요",
+   "link": "https://www.newdaily.co.kr/site/data/html/2026/12/21/2026122150268.html",
+   "source": "뉴데일리 · 12/21"
   },
   {
    "emoji": "🐟",
-   "title": "산천어축제 9일 개막",
-   "line": "1월 9일부터 23일간 화천천 얼음 위에서 열려요",
-   "link": "https://www.gwnews.org/news/articleView.html?idxno=273929",
-   "source": "강원신문 · 12/24"
+   "title": "꽁꽁축제 8일 개막",
+   "line": "홍천강에서 24일까지 인삼송어를 낚아요",
+   "link": "https://www.segye.com/newsView/20261221515645",
+   "source": "세계일보 · 12/21"
   },
   {
-   "emoji": "⛷️",
-   "title": "오크밸리 스키 개장",
-   "line": "24일 초급 I슬로프 620m부터 차례로 열어요",
-   "link": "https://www.mydaily.co.kr/page/view/2026122307263268575",
-   "source": "마이데일리 · 12/23"
+   "emoji": "❄️",
+   "title": "태백산 눈축제 확정",
+   "line": "1월 30일부터 11일간 태백산국립공원에서 열려요",
+   "link": "https://www.reporternside.com/news/articleView.html?idxno=442446",
+   "source": "엔사이드 · 12/24"
+  },
+  {
+   "emoji": "🗺️",
+   "title": "경기 1월 추천 6곳",
+   "line": "남한산성·애기봉 등 1월 여행지 6곳을 골랐어요",
+   "link": "https://www.dailian.co.kr/news/view/1733995/%EA%B2%BD%EA%B8%B0%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC-2027%EB%85%84-1%EC%9B%94-%EB%8B%A4%ED%81%AC%ED%88%AC%EC%96%B4-2026",
+   "source": "데일리안 · 12/30"
   }
  ],
  "acts": [
@@ -75,26 +75,10 @@
   {
    "emoji": "♨️",
    "title": "온천에서 몸 녹이기",
-   "why": "첫날 체감 영하 19도엔 온천이에요",
+   "why": "첫날 영하 16도 한파엔 온천이에요",
    "sido": "",
    "q": "온천 여행지",
    "indoor": true
-  },
-  {
-   "emoji": "☃️",
-   "title": "눈사람 만들기",
-   "why": "31일 눈 온 뒤 하얀 마당에서 놀아요",
-   "sido": "",
-   "q": "눈사람 만들기",
-   "indoor": false
-  },
-  {
-   "emoji": "⛷️",
-   "title": "스키장 가기",
-   "why": "추위가 이어져 설질이 좋은 때예요",
-   "sido": "",
-   "q": "스키장 추천",
-   "indoor": false
   },
   {
    "emoji": "🥣",
@@ -105,12 +89,36 @@
    "indoor": true
   },
   {
-   "emoji": "🖼️",
-   "title": "미술관 전시 보기",
-   "why": "눈·비 오는 31일엔 실내 전시가 좋아요",
+   "emoji": "⛸️",
+   "title": "야외 스케이트장",
+   "why": "한파에 빙판이 단단해지는 때예요",
    "sido": "",
-   "q": "1월 전시 추천",
+   "q": "야외 스케이트장",
+   "indoor": false
+  },
+  {
+   "emoji": "🎬",
+   "title": "새해 첫 영화 보기",
+   "why": "추운 날엔 따뜻한 극장이 좋아요",
+   "sido": "",
+   "q": "새해 개봉 영화",
    "indoor": true
+  },
+  {
+   "emoji": "🛷",
+   "title": "눈썰매장 가기",
+   "why": "방학 맞아 곳곳 눈썰매장이 열렸어요",
+   "sido": "",
+   "q": "눈썰매장 추천",
+   "indoor": false
+  },
+  {
+   "emoji": "🛷",
+   "title": "뚝섬 한강 눈썰매장",
+   "why": "1~3일엔 밤 8시까지 열어요",
+   "sido": "서울",
+   "q": "뚝섬 한강공원 눈썰매장",
+   "indoor": false
   },
   {
    "emoji": "🔔",
@@ -118,14 +126,6 @@
    "why": "31일 자정 새해를 여는 타종이에요",
    "sido": "서울",
    "q": "보신각 제야의 종 타종",
-   "indoor": false
-  },
-  {
-   "emoji": "🏯",
-   "title": "경복궁 설경",
-   "why": "눈 내린 뒤 고궁 지붕이 하얘져요",
-   "sido": "서울",
-   "q": "경복궁 설경",
    "indoor": false
   },
   {
@@ -137,11 +137,11 @@
    "indoor": false
   },
   {
-   "emoji": "🙏",
-   "title": "팔공산 갓바위",
-   "why": "새해 소원 빌러 많이 오르는 곳이에요",
+   "emoji": "🌃",
+   "title": "앞산 전망대 야경",
+   "why": "대구 야경 보며 새해 소원 빌어요",
    "sido": "대구",
-   "q": "팔공산 갓바위",
+   "q": "대구 앞산전망대",
    "indoor": false
   },
   {
@@ -161,12 +161,12 @@
    "indoor": false
   },
   {
-   "emoji": "🌴",
-   "title": "한밭수목원 열대식물원",
-   "why": "한파에도 따뜻한 온실을 걸어요",
+   "emoji": "🦶",
+   "title": "유성온천 족욕",
+   "why": "한파에 따끈한 족욕으로 발 녹여요",
    "sido": "대전",
-   "q": "한밭수목원 열대식물원",
-   "indoor": true
+   "q": "유성온천 족욕체험장",
+   "indoor": false
   },
   {
    "emoji": "🐦",
@@ -185,11 +185,11 @@
    "indoor": true
   },
   {
-   "emoji": "🛷",
-   "title": "무봉산 눈썰매장",
-   "why": "1월 1일 문 열고 2월 9일까지 해요",
+   "emoji": "🏯",
+   "title": "남한산성 성곽길",
+   "why": "경기관광공사 1월 추천 여행지예요",
    "sido": "경기",
-   "q": "평택 무봉산 눈썰매장",
+   "q": "남한산성 성곽길",
    "indoor": false
   },
   {
@@ -201,19 +201,19 @@
    "indoor": true
   },
   {
-   "emoji": "🎇",
-   "title": "주문진 도깨비 불꽃",
-   "why": "1일 0시 방파제 위로 불꽃이 터져요",
+   "emoji": "🐟",
+   "title": "홍천강 꽁꽁축제",
+   "why": "8일 개막, 인삼송어를 낚아요",
    "sido": "강원",
-   "q": "주문진 도깨비 불꽃축제",
+   "q": "홍천강 꽁꽁축제",
    "indoor": false
   },
   {
-   "emoji": "🎿",
-   "title": "오크밸리 스키장",
-   "why": "24일 개장해 슬로프를 차례로 열어요",
+   "emoji": "🐑",
+   "title": "대관령 양떼목장",
+   "why": "눈 덮인 초원에서 양을 만나요",
    "sido": "강원",
-   "q": "오크밸리 스키장",
+   "q": "대관령 양떼목장",
    "indoor": false
   },
   {
@@ -233,11 +233,11 @@
    "indoor": false
   },
   {
-   "emoji": "🛷",
-   "title": "바래봉 눈썰매장",
-   "why": "1월 1일 개장, 회전 썰매가 새로 생겼어요",
+   "emoji": "❄️",
+   "title": "덕유산 상고대",
+   "why": "곤돌라 타고 눈꽃 핀 향적봉에 올라요",
    "sido": "전북",
-   "q": "남원 바래봉 눈썰매장",
+   "q": "덕유산 향적봉 상고대",
    "indoor": false
   },
   {
@@ -265,11 +265,11 @@
    "indoor": false
   },
   {
-   "emoji": "❄️",
-   "title": "한라산 1100고지 설경",
-   "why": "눈 온 뒤 하얀 설경이 펼쳐져요",
+   "emoji": "🍊",
+   "title": "제주 감귤 따기",
+   "why": "제철 귤밭에서 직접 따 먹어요",
    "sido": "제주",
-   "q": "1100고지 설경",
+   "q": "제주 감귤따기 체험",
    "indoor": false
   }
  ]
